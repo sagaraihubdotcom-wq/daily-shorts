@@ -1,4 +1,7 @@
-"""Hinglish voice for the daily Shorts (copy of the faceless-shorts voice.py).
+"""Hinglish voice for the daily Shorts.
+Optional script.json "fx": an ffmpeg audio filter chain applied after synthesis (must not change duration; rubberband pitch, EQ, compressor are fine).
+CHANNEL VOICE (matched to the reference reel): voice hm_omega, speed 1.4, gap 0.3, fx = FX_DEFAULT below.
+ (copy of the faceless-shorts voice.py).
 Each script line has "text" (Roman Hinglish, shown as captions) and "say" (the same words in Devanagari, spoken by a Kokoro Hindi voice:
 hm_omega / hm_psi male, hf_alpha / hf_beta female). English words written in Devanagari come out in a natural Indian accent.
 Narration for $0 on this computer: Kokoro-82M text-to-speech (Apache-2.0) via kokoro-onnx. No account, no API.
@@ -33,6 +36,7 @@ GOOD = {
     'bf_emma': 'UK female, calm',
 }
 SR = 24000
+FX_DEFAULT = 'rubberband=pitch=1.12:formant=preserved,highshelf=f=3000:g=6,equalizer=f=180:t=q:w=1:g=-2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=4'
 
 
 def ensure_models():
@@ -112,6 +116,12 @@ def main():
     y = np.concatenate(out); y = y / (np.abs(y).max() + 1e-9) * 0.9
     (P / 'data').mkdir(exist_ok=True)
     wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))
+    fx = S.get('fx', FX_DEFAULT if S.get('voice', '').startswith('hm_') else None)                                  # duration-preserving ffmpeg filters (pitch, EQ, compression) so line timings stay exact
+    if fx:
+        import subprocess
+        tmp = P / 'data/narration.fx.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / 'data/narration.wav'), '-af', fx, '-ar', str(SR), '-ac', '1', str(tmp)], check=True)
+        tmp.replace(P / 'data/narration.wav'); print('fx applied:', fx)
     dur = len(y) / SR
     (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'voice': voice, 'speed': speed, 'lines': lines}, indent=1))
     print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + data/lines.json. Next: words.py')
