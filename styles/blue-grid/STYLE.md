@@ -33,6 +33,13 @@ Look at `style-sheet.png` before planning. Example: `example/` (Google's Busines
 - **One line = one shot** (1.8-5 s). Within a shot, 2-4 things appear, each on its word. Header number = shot number.
 - **Narration:** fast, casual, friend-to-friend Hinglish ("tum", "socho", "samjho", "bas"), ~3 words/s. With the channel's
   F5 voice use `"f5_speed": 1.15, "gap": 0.1` in `script.json`; with Kokoro use speed 1.25.
+- **Sound = the reel sound** (`"music": "lofi"`, the default): a relaxing 88 BPM lo-fi bed (Rhodes chords, sub bass, soft
+  kick/rim/shaker, vinyl crackle, glock answers) side-chained under the voice; bright cut swishes, glock `chime`s on payoffs,
+  `click`s on checks, a `riser` into a reveal, a `drop` (sub boom) on the hook's punchline; voice polished (warmth, presence,
+  air, de-ess, compression) and the whole mix mastered to -14 LUFS. Old `whoosh/ding/tock` cues are swapped for
+  `swish/chime/click` automatically.
+- **Delivery:** punchy, attention-seeking reel voice: a question hook, then a one-line punchline with a beat after it
+  ("Mubarak ho!"), a vivid everyday metaphor ("aap kiraye ki dukaan mein baithe ho"), short sentences, "aap" form.
 - Numbers on screen that are illustrations carry a tiny `EXAMPLE` label. No income or guaranteed-result claims.
 
 ## 3. Captions (the signature)

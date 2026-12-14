@@ -1,4 +1,4 @@
-"""Glow Steps soundtrack: narration + soft procedural sound effects + a quiet music bed, all made here with numpy.
+"""Blue Grid soundtrack: narration + soft procedural sound effects + a quiet music bed, all made here with numpy.
 No samples, no AI audio, no downloads.
 
   python3 tools/mix.py [project=.]          → data/mix.wav (48 kHz stereo)
@@ -7,7 +7,10 @@ Reads data/cues.json (node tools/capture.mjs cues), data/narration.wav if it exi
 and script.json "music": "bed" (the procedural score, default) · "none" · "audio/your-track.mp3" (your own royalty-free
 track, any format ffmpeg reads). The music ducks under the voice.
 
-Sound rules (STYLE.md): every effect is soft and rounded, nothing above ~5 kHz, no ticks / hats / glitches / beeps.
+Blue Grid default = "music": "lofi": the reel sound (relaxing lo-fi beat with sub bass, Rhodes chords, vinyl, bright glock
+chimes) and a polished, loud master: voice EQ (warmth + presence + air) and compression, music side-chained to the voice,
+whole mix normalised to -14 LUFS like the reels it copies. Extra cue types: chime (glock arpeggio), riser, drop (sub boom),
+click (soft UI tap), swish (bright cut whoosh), ping (single glock note, "note": 0-4).
 Cue types: whoosh slide pop thud sparkle zip tock switch type ding  (+ gain, dur); the older explainer cues (plop gulp boing bubbles sizzle slam alarm) still work
 """
 import json, subprocess, sys
@@ -111,9 +114,33 @@ def ding(**_):
     t = tt(1.1); x = (np.sin(2 * np.pi * 880 * t) + 0.5 * np.sin(2 * np.pi * 1318.5 * t) + 0.15 * np.sin(2 * np.pi * 2637 * t)) * env(len(t), 0.004, 5.5)
     return lp(x, 3800) * 0.8
 
-FX = dict(switch=switch, type=type_, ding=ding, inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
+
+# ---------- reel effects (bright, polished; not low-passed) ----------
+GLOCK = [1318.5, 1760.0, 2217.5, 2637.0, 3520.0]          # E6 A6 C#7 E7 A7 (A major, like the reference's chimes)
+def _bell(f, d=1.4, g=1.0):
+    t = tt(d); x = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 9) + 0.12 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 16))
+    return x * env(len(t), 0.002, 6) * g
+def chime(d=0.6, **_):
+    x = np.zeros(int((d + 1.4) * SR))
+    for k, f in enumerate(GLOCK[:4]):
+        i = int(k * d / 4 * SR); b = _bell(f, 1.4, 0.8 - k * 0.1); x[i:i + len(b)] += b[:len(x) - i]
+    return x * 0.5
+def ping(note=2, **_): return _bell(GLOCK[int(note) % 5], 1.2) * 0.6
+def riser(d=0.8, **_):
+    n = hp(noise(d), 800); t = np.linspace(0, 1, len(n)); x = bp(n, 1500, 9000) * t ** 2.5 + sweep(300, 1800, d) * t ** 3 * 0.25
+    return x / (np.abs(x).max() + 1e-9) * 0.6
+def drop(**_):
+    t = tt(0.9); x = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-t * 3) + 38) / SR) * env(len(t), 0.003, 4)
+    return x + lp(noise(0.9), 300) * env(len(t), 0.001, 25) * 0.3
+def click(**_):
+    t = tt(0.06); return (np.sin(2 * np.pi * 2400 * t) * 0.5 + bp(noise(0.06), 2000, 7000)) * env(len(t), 0.0005, 14) * 0.5
+def swish(d=0.32, **_):
+    n = noise(d); k = np.sin(np.pi * np.linspace(0, 1, len(n))) ** 1.6; x = bp(n, 900, 9000) * k
+    return x / (np.abs(x).max() + 1e-9) * 0.55
+
+FX = dict(chime=chime, ping=ping, riser=riser, drop=drop, click=click, swish=swish, switch=switch, type=type_, ding=ding, inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
           sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
-LEVEL = dict(switch=-13, type=-18, ding=-15, inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
+LEVEL = dict(chime=-17, ping=-18, riser=-21, drop=-12, click=-20, swish=-19, switch=-13, type=-18, ding=-15, inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
              thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17)
 
 
@@ -135,6 +162,41 @@ def music_bed():
             pt = tt(0.5); pl = (np.sin(2 * np.pi * f * pt) + 0.35 * np.sin(4 * np.pi * f * pt)) * env(pn, 0.003, 7) * 0.12
             x[ps:ps + pn] += pl
     x = lp(x, 3200)
+    fade = np.ones(N); fo = int(1.2 * SR); fade[-fo:] = np.linspace(1, 0, fo)
+    return x / (np.abs(x).max() + 1e-9) * fade
+
+
+def music_lofi():
+    """relaxing lo-fi reel bed: 88 BPM, Amaj7-F#m9-Dmaj7-E6 Rhodes, sub bass, soft kick/rim/shaker, vinyl, glock answers"""
+    bpm = 88; beat = 60 / bpm; bar = beat * 4
+    prog = [([220.0, 277.2, 329.6, 415.3], 55.0), ([185.0, 220.0, 277.2, 329.6, 415.3], 46.25), ([146.8, 220.0, 277.2, 370.0], 73.4), ([164.8, 207.7, 246.9, 277.2], 41.2)]
+    x = np.zeros(N); kick = np.zeros(N)
+    for b in range(int(np.ceil(DUR / bar)) + 1):
+        ch, root = prog[b % 4]; st = int(b * bar * SR)
+        if st >= N: break
+        for hit, off in [(0, 0), (1, 0.62), (2, 1.5)]:                            # Rhodes stabs, lazy swing
+            i = st + int(off * beat * SR); d = 1.6; t = tt(d)
+            r = sum((np.sin(2 * np.pi * f * t + 0.6 * np.sin(2 * np.pi * f * t) * np.exp(-t * 6)) * (0.9 if j else 1)) for j, f in enumerate(ch)) * env(len(t), 0.004, 3.5) * (0.16 if hit == 0 else 0.09)
+            n = max(0, min(len(r), N - i)); x[i:i + n] += r[:n]
+        t = tt(bar); bass = np.sin(2 * np.pi * root * t) * np.minimum(1, t / 0.02) * np.exp(-t * 0.45) * 0.8   # sub bass
+        n = max(0, min(len(bass), N - st)); x[st:st + n] += bass[:n]
+        for k in range(4):                                                        # kick on 1 and 2.5, rim on 2 and 4, shaker 8ths
+            ks = st + int(k * beat * SR)
+            if k in (0, 2):
+                kt = tt(0.35); kk = np.sin(2 * np.pi * np.cumsum(120 * np.exp(-kt * 30) + 45) / SR) * env(len(kt), 0.001, 7) * 0.7
+                o = ks + (int(0.5 * beat * SR) if k == 2 else 0); n = max(0, min(len(kk), N - o)); x[o:o + n] += kk[:n]; kick[o:o + n] += np.abs(kk[:n])
+            else:
+                rt = tt(0.12); rim = bp(noise(0.12), 1500, 5000) * env(len(rt), 0.001, 18) * 0.22; n = max(0, min(len(rim), N - ks)); x[ks:ks + n] += rim[:n]
+            for h in range(2):
+                hs = ks + int((h * 0.5 + (0.04 if h else 0)) * beat * SR); ht = tt(0.05); sh = hp(noise(0.05), 7000) * env(len(ht), 0.002, 10) * (0.05 if h else 0.035)
+                n = max(0, min(len(sh), N - hs)); x[hs:hs + n] += sh[:n]
+        if b % 2 == 1:                                                            # glock answer every other bar
+            for k, f in enumerate([GLOCK[2], GLOCK[1], GLOCK[3]]):
+                i = st + int((2.5 + k * 0.5) * beat * SR); bl = _bell(f, 1.2, 0.13); n = max(0, min(len(bl), N - i)); x[i:i + n] += bl[:n]
+    x += hp(lp(noise(DUR + 0.1)[:N], 6000), 900) * 0.012                         # vinyl hiss
+    for i in rng.integers(0, N - 200, int(DUR * 3)): x[i:i + 60] += rng.standard_normal(60) * 0.05   # crackle
+    pump = 1 - 0.35 * np.clip(signal.lfilter([0.002], [1, -0.998], kick) * 40, 0, 1)
+    x = lp(x, 11000) * pump
     fade = np.ones(N); fo = int(1.2 * SR); fade[-fo:] = np.linspace(1, 0, fo)
     return x / (np.abs(x).max() + 1e-9) * fade
 
@@ -162,29 +224,39 @@ vf = P / 'data/narration.wav'
 voice = None
 if vf.exists():
     v = load_audio(vf)[:N]; voice = np.zeros((N, 2)); voice[:len(v)] = v
+    if script.get('music') == 'lofi' or script.get('reel_voice'):              # reel polish: warmth, presence, air, de-ess, firm compression
+        vf2 = P / 'data/voice_polished.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(vf), '-af', 'highpass=f=80,equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=350:t=q:w=1.2:g=-2,equalizer=f=3800:t=q:w=1.2:g=3.5,highshelf=f=9000:g=3,deesser=i=0.45,acompressor=threshold=-24dB:ratio=4:attack=4:release=90:makeup=6,aresample=48000', '-ac', '2', str(vf2)], check=True)
+        v = load_audio(vf2)[:N]; voice = np.zeros((N, 2)); voice[:len(v)] = v
     rms = np.sqrt(np.mean(voice ** 2) + 1e-12); voice *= db(-19) / rms
     mix += voice
 # music
 mus = script.get('music', 'bed')
 if mus and mus != 'none':
-    m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else None
+    m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_lofi() if mus == 'lofi' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
-    m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)
+    m = np.stack([m, m], 1) * db((-21 if mus == 'lofi' else -24) if voice is not None else -20)
     if voice is not None:                                                        # duck under the voice
         lev = np.abs(voice.mean(1)); lev = signal.lfilter([1 - 0.9995], [1, -0.9995], lev); lev /= lev.max() + 1e-9
-        m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]
+        m *= (1 - (0.4 if mus == 'lofi' else 0.55) * np.clip(lev * 3, 0, 1))[:, None]
     mix += m
 # effects
+REEL = {'whoosh': 'swish', 'ding': 'chime', 'tock': 'click'} if mus == 'lofi' else {}   # the reel set swaps in brighter cousins
 for c in cj['cues']:
+    c = dict(c, type=REEL.get(c['type'], c['type']))
     fn = FX.get(c['type'])
     if not fn: print('unknown cue type, skipped:', c['type']); continue
     x = fn(**({'d': c['dur']} if c.get('dur') else {}))
-    x = lp(x, 5000) * db(LEVEL[c['type']]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
+    x = (x if c['type'] in ('chime', 'ping', 'riser', 'click', 'swish') else lp(x, 5000)) * db(LEVEL[c['type']]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
     i = int(c['t'] * SR); n = min(len(x), N - i)
     if n > 0 and i >= 0: pan = c.get('pan', 0.0); mix[i:i + n, 0] += x[:n] * (1 - max(0, pan)); mix[i:i + n, 1] += x[:n] * (1 + min(0, pan))
 # master: gentle soft-clip, peak -1 dBFS
 mix = np.tanh(mix * 1.2) / 1.2
 mix *= db(-1) / (np.abs(mix).max() + 1e-9)
 wavfile.write(P / 'data/mix.wav', SR, (mix * 32767).astype(np.int16))
+if mus == 'lofi':                                                                 # reel master: -14 LUFS, true peak -1
+    tmp = P / 'data/mix_pre.wav'; (P / 'data/mix.wav').replace(tmp)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', 'acompressor=threshold=-18dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-14:TP=-1:LRA=6', '-ar', str(SR), str(P / 'data/mix.wav')], check=True)
+    tmp.unlink()
 print(f"data/mix.wav: {DUR:.2f} s · voice: {'yes' if voice is not None else 'NO (captions-only)'} · music: {mus} · {len(cj['cues'])} cues")

@@ -43,7 +43,7 @@ def main():
     # smoothing: remove clicks and hiss, soften harsh "s" sounds, even out loudness (same length, so timings stay valid)
     import subprocess
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / 'data/narration_raw.wav'), '-af',
-        'adeclick,highpass=f=70,lowpass=f=8500,afftdn=nr=8:nf=-50,deesser=i=0.5,equalizer=f=3500:t=q:w=1.5:g=-2.5,'
+        'adeclick,highpass=f=70,lowpass=f=11000,afftdn=nr=8:nf=-50,deesser=i=0.5,equalizer=f=3500:t=q:w=1.5:g=-2.5,'
         'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=0.89',
         '-ar', str(SR), '-ac', '1', str(P / 'data/narration.wav')], check=True)
     dur = len(y) / SR
