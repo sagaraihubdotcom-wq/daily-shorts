@@ -4,6 +4,7 @@
 //   node tools/capture.mjs sheet review/all.jpg [step=0.5] [cols=9]   contact sheet, a frame every `step` s, time-stamped
 //   node tools/capture.mjs frames review/full "1.2,8.4"  full-size JPEGs of those times
 //   node tools/capture.mjs video renders/out.mp4 [start end] [--draft]   the film (30 fps) with data/mix.wav if it exists
+//   node tools/capture.mjs cover renders/cover.jpg           the thumbnail / cover (1080 x 1920 JPG) from script.json "cover"
 //   node tools/capture.mjs stylesheet ../style-sheet.png     redraw the style's sheet (2400 x 1500 PNG) from the kit
 //   node tools/capture.mjs preview                       serve the project and print a URL to watch it in a browser
 // CHROME=/path/to/chrome overrides the browser.
@@ -86,6 +87,9 @@ else {
       let bad = 0; for (let t = 0; t < dur; t += 0.25) { try { await P.ev(`OP.draw(${t})`); } catch (e) { bad++; console.log(`ERROR at ${t.toFixed(2)}: ${e.message.split('\n')[0]}`); } }
       if (P.logs.length) console.log(P.logs.join('\n'));
       console.log(bad || P.logs.length ? 'CHECK FAILED' : 'CHECK OK');
+    } else if (mode === 'cover') {
+      const out = path.resolve(ROOT, rest[0] || 'renders/cover.jpg'); const d = await P.ev('OP.cover()'); fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, Buffer.from(d.slice(d.indexOf(',') + 1), 'base64')); console.log(out);
     } else if (mode === 'stylesheet') {
       const out = path.resolve(ROOT, rest[0] || '../style-sheet.png'); const d = await P.ev('OP.sheet()');
       fs.writeFileSync(out, Buffer.from(d.slice(d.indexOf(',') + 1), 'base64')); console.log(out);

@@ -2,7 +2,7 @@
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
 import { W, H, SC, MONO, C, THEME, setCtx, ctx, clamp, lerp, eo, eio, txt, T, loadTiming, buildCaptions, drawCaption, captionList, talking } from './core/lib.js';
 import { buildShots } from './shots.js';
-import { bg, header, handle, avatar, styleSheet } from './core/kit.js';
+import { bg, header, handle, avatar, styleSheet, cover } from './core/kit.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -51,6 +51,7 @@ function draw(t) {
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
+    OP.cover = () => { const sc = document.createElement('canvas'); sc.width = 1080; sc.height = 1920; const prev = ctx; const c2 = sc.getContext('2d'); c2.scale(SC, SC); setCtx(c2); try { cover(OP.script.cover || { lines: [OP.script.title.replace(' #shorts', '')] }, OP.script.handle || ''); } finally { setCtx(prev); } return sc.toDataURL('image/jpeg', 0.93); };
     OP.sheet = () => { const sc = document.createElement('canvas'); sc.width = 2400; sc.height = 1500; const prev = ctx; setCtx(sc.getContext('2d')); try { styleSheet(); } finally { setCtx(prev); } return sc.toDataURL('image/png'); };
     OP.ready = true;
     // preview mode (not capture): play in real time, ?t=12.3 to hold a frame

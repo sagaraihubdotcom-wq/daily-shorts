@@ -259,3 +259,43 @@ export function styleSheet() {
     stickyNote(0, 600, 200, 150, 'BUYER', ['Reply', 'kaun dega?'], 'NO REPLY');
   });
 }
+
+// ═════════ cover / thumbnail (capture.mjs cover → 1080x1920 JPG) ═════════
+// script.json "cover": { "theme": "blue", "kicker": "GOOGLE ADS · NEW", "lines": ["Google ka *ad", "ab *khud", "baat karega"],
+//                        "icon": "ads", "chip": "Beta · India", "sub": "Setup in 3 steps" }
+// Big bold headline (2-4 short lines, *accent words), one icon card, one chip: readable as a tiny feed tile.
+export function cover(cv, handleText = '') {
+  const theme = cv.theme || 'blue', th = THEME[theme];
+  bg(theme);
+  blob(360, 560, 520, theme === 'paper' ? C.cobalt : '#FFFFFF', theme === 'paper' ? 0.10 : 0.12);
+  // kicker pill
+  const kf = `700 22px ${MONO}`, kw = measure(cv.kicker || '', kf, 2) + 44;
+  if (cv.kicker) { rr(360 - kw / 2, 150, kw, 50, 25); ctx.fillStyle = theme === 'paper' ? C.cobalt : C.dark; ctx.fill(); txt(cv.kicker, 360, 176, { font: kf, fill: theme === 'paper' ? '#FFFFFF' : C.lime, align: 'center', track: 2 }); }
+  // headline
+  const lines = cv.lines || [];
+  const parse = (ln) => ln.split(' ').map((w) => ({ t: w.replace(/\*/g, ''), hi: w.startsWith('*') }));
+  const widthAt = (ln, sz) => { const fS = `800 ${sz}px ${SANS}`, fI = `italic 400 ${Math.round(sz * 1.2)}px ${SERIF}`, ws = parse(ln); return ws.reduce((a, w) => a + measure(w.t, w.hi ? fI : fS, w.hi ? 0 : -2.5), 0) + (ws.length - 1) * sz * 0.25; };
+  let size = lines.length > 3 ? 84 : 96; const widest = Math.max(1, ...lines.map((l) => widthAt(l, size))); size = Math.floor(size * Math.min(1, 600 / widest));
+  const lh = size * 1.12, y0 = 300; let maxW = 0;
+  lines.forEach((ln, i) => {
+    const words = parse(ln), fS = `800 ${size}px ${SANS}`, fI = `italic 400 ${Math.round(size * 1.2)}px ${SERIF}`;
+    const ws = words.map((w) => measure(w.t, w.hi ? fI : fS, w.hi ? 0 : -2.5)); const tot = widthAt(ln, size); maxW = Math.max(maxW, tot);
+    let x = 360 - tot / 2; const y = y0 + i * lh;
+    words.forEach((w, j) => {
+      ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.font = w.hi ? fI : fS; ctx.letterSpacing = w.hi ? '0px' : '-2.5px';
+      ctx.fillStyle = w.hi ? th.accent : th.text;
+      if (w.hi) { ctx.strokeStyle = th.accent; ctx.lineWidth = 2.2; ctx.strokeText(w.t, x, y + size * 0.62); }
+      ctx.fillText(w.t, x, y + size * 0.62); ctx.restore(); x += ws[j] + size * 0.25;
+    });
+  });
+  const hb = y0 + lines.length * lh;
+  brackets(360 - maxW / 2 - 28, y0 - 30, maxW + 56, hb - y0 + 36, th.bracket, 1, 40);
+  // icon card
+  const cy = Math.min(Math.max(hb + 60, 640), 800);
+  card(160, cy, 400, 230, (X, Y, w, h) => {
+    iconTile(X + 30, Y + 40, 150, cv.icon || 'spark', { bgc: C.cobalt, fg: C.lime, r: 36 });
+    if (cv.chip) { const cw = measure(cv.chip, `800 22px ${SANS}`) + 36; rr(X + 205, Y + 70, Math.min(cw, 180), 46, 23); ctx.fillStyle = C.lime; ctx.fill(); txt(cv.chip, X + 205 + Math.min(cw, 180) / 2, Y + 94, { font: `800 ${cw > 180 ? 17 : 22}px ${SANS}`, fill: C.ink, align: 'center' }); }
+    if (cv.sub) wrap(cv.sub, 170, `700 20px ${SANS}`).slice(0, 2).forEach((s, i) => txt(s, X + 207, Y + 150 + i * 26, { font: `700 20px ${SANS}`, fill: C.sub }));
+  }, { r: 28, border: C.dark, bw: 5 });
+  handle(theme, handleText); avatar(theme, 636, 1122, 52, 0.3, 0);
+}
