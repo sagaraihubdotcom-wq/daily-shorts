@@ -1,0 +1,73 @@
+{
+ "duration": 42.694,
+ "voice": "sagar-f5",
+ "speed": 1.15,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Socho, koi Google pe search kare aur tumhara ad khud usse baat kare.",
+   "start": 0.3,
+   "end": 3.637
+  },
+  {
+   "i": 1,
+   "text": "Google ne India mein Business Agent for Leads beta mein launch kiya hai.",
+   "start": 3.857,
+   "end": 7.921
+  },
+  {
+   "i": 2,
+   "text": "Ye Gemini ka AI agent hai, jo seedha tumhare Search ad ke andar baithta hai.",
+   "start": 8.141,
+   "end": 12.476
+  },
+  {
+   "i": 3,
+   "text": "Tumhari website padh kar seekhta hai, aur customer ke sawaal turant answer karta hai.",
+   "start": 12.696,
+   "end": 17.065
+  },
+  {
+   "i": 4,
+   "text": "Form bharne ki zarurat nahi, baat karte karte lead qualify ho jaati hai.",
+   "start": 17.285,
+   "end": 21.371
+  },
+  {
+   "i": 5,
+   "text": "Aur ye raat ke teen baje bhi kaam karta hai.",
+   "start": 21.591,
+   "end": 23.608
+  },
+  {
+   "i": 6,
+   "text": "Sales team ko sirf garam leads milti hain, time waste nahi hota.",
+   "start": 23.828,
+   "end": 27.788
+  },
+  {
+   "i": 7,
+   "text": "upGrad aur Amity jaise brands ise pehle hi test kar chuke hain.",
+   "start": 28.008,
+   "end": 31.732
+  },
+  {
+   "i": 8,
+   "text": "Abhi ye beta hai, to apne Google Ads rep se access poochho.",
+   "start": 31.953,
+   "end": 35.086
+  },
+  {
+   "i": 9,
+   "text": "Aur website ke FAQ pages abhi se update kar lo.",
+   "start": 35.306,
+   "end": 38.111
+  },
+  {
+   "i": 10,
+   "text": "Kyunki agla customer form nahi bharega, seedha baat karega.",
+   "start": 38.331,
+   "end": 41.574
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Google ka ad ab customer se khud baat karega #shorts",
+  "handle": "@i.mrsagar",
+  "voice": "sagar-f5",
+  "f5_speed": 1.15,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.1,
+  "music": "bed",
+  "sources": [
+    "Google India Blog, 'Google Marketing Live 2026: Delivering the Gemini advantage for Indian businesses' (9 Jul 2026): Business Agent for Leads, built with Gemini, in beta in India, places a brand agent inside the ad, trained on the advertiser's website; upGrad testing it, engages students 24/7 and qualifies leads",
+    "Think with Google India, 'Google Marketing Live India: AI search': the agent qualifies leads on the Search results page; upGrad and Amity Education Group piloted it",
+    "Google Business, 'Business Agent for Leads': captures leads 24/7 outside business hours and filters prospects through dialogue"
+  ],
+  "lines": [
+    { "text": "Socho, koi Google pe search kare aur tumhara ad khud usse baat kare.", "say": "सोचो, कोई गूगल पे सर्च करे और तुम्हारा ऐड खुद उससे बात करे।", "caps": "Socho, koi *Google pe search kare aur tumhara *ad khud usse *baat kare." },
+    { "text": "Google ne India mein Business Agent for Leads beta mein launch kiya hai.", "say": "गूगल ने इंडिया में बिज़नेस एजेंट फॉर लीड्स बीटा में लॉन्च किया है।", "caps": "Google ne *India mein *Business *Agent for Leads beta mein launch kiya hai." },
+    { "text": "Ye Gemini ka AI agent hai, jo seedha tumhare Search ad ke andar baithta hai.", "say": "ये जेमिनाई का एआई एजेंट है, जो सीधा तुम्हारे सर्च ऐड के अंदर बैठता है।", "caps": "Ye *Gemini ka AI agent hai, jo seedha tumhare Search ad ke *andar baithta hai." },
+    { "text": "Tumhari website padh kar seekhta hai, aur customer ke sawaal turant answer karta hai.", "say": "तुम्हारी वेबसाइट पढ़ कर सीखता है, और कस्टमर के सवाल तुरंत आंसर करता है।", "caps": "Tumhari *website padh kar seekhta hai, aur customer ke sawaal *turant answer karta hai." },
+    { "text": "Form bharne ki zarurat nahi, baat karte karte lead qualify ho jaati hai.", "say": "फॉर्म भरने की ज़रूरत नहीं, बात करते करते लीड क्वालिफाई हो जाती है।", "caps": "*Form bharne ki zarurat nahi, baat karte karte lead *qualify ho jaati hai." },
+    { "text": "Aur ye raat ke teen baje bhi kaam karta hai.", "say": "और ये रात के तीन बजे भी काम करता है।", "caps": "Aur ye *raat ke *teen baje bhi kaam karta hai." },
+    { "text": "Sales team ko sirf garam leads milti hain, time waste nahi hota.", "say": "सेल्स टीम को सिर्फ गरम लीड्स मिलती हैं, टाइम वेस्ट नहीं होता।", "caps": "Sales team ko sirf *garam leads milti hain, time *waste nahi hota." },
+    { "text": "upGrad aur Amity jaise brands ise pehle hi test kar chuke hain.", "say": "अपग्रैड और एमिटी जैसे ब्रांड्स इसे पहले ही टेस्ट कर चुके हैं।", "caps": "*upGrad aur *Amity jaise brands ise pehle hi test kar chuke hain." },
+    { "text": "Abhi ye beta hai, to apne Google Ads rep se access poochho.", "say": "अभी ये बीटा है, तो अपने गूगल ऐड्स रेप से एक्सेस पूछो।", "caps": "Abhi ye *beta hai, to apne Google Ads rep se *access poochho." },
+    { "text": "Aur website ke FAQ pages abhi se update kar lo.", "say": "और वेबसाइट के एफएक्यू पेजेस अभी से अपडेट कर लो।", "caps": "Aur website ke *FAQ pages abhi se *update kar lo." },
+    { "text": "Kyunki agla customer form nahi bharega, seedha baat karega.", "say": "क्योंकि अगला कस्टमर फॉर्म नहीं भरेगा, सीधा बात करेगा।", "caps": "Kyunki agla customer *form nahi bharega, seedha *baat karega." }
+  ]
+}
