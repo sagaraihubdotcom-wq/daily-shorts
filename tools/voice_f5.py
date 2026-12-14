@@ -5,6 +5,12 @@ Needs once per workspace: pip install f5-tts, and huggingface.co reachable (down
 CPU speed: about 6 s of compute per second of (reference + line) audio, so a 35 s video takes ~10-12 minutes.
 script.json options: "gap" (pause after a line, default 0.22; sentence ends get +0.12), "lead", "outro", "nfe" (quality steps, default 48), "cfg" (default 1.5, lower = smoother), "f5_speed" (default 1.0)."""
 import json, re, sys, time
+
+# Say acronyms letter by letter: the model reads "एआई" as "आई", so spell it out with a space (timing is unaffected).
+ACRO = {'एआई': 'ए आई', 'ए-आई': 'ए आई', 'ए.आई.': 'ए आई', 'एसईओ': 'एस ई ओ', 'सीटीए': 'सी टी ए', 'सीआरएम': 'सी आर एम', 'डीएम': 'डी एम', 'एफएक्यू': 'एफ ए क्यू', 'आरओआई': 'आर ओ आई', 'सीटीआर': 'सी टी आर'}
+def spoken(t):
+    for k, v in ACRO.items(): t = re.sub(rf'(?<![\u0900-\u097F]){re.escape(k)}(?![\u0900-\u097F])', v, t)
+    return t
 from pathlib import Path
 import numpy as np, soundfile as sf, torch
 from huggingface_hub import snapshot_download
@@ -31,7 +37,7 @@ def main():
     out = [np.zeros(int(float(S.get('lead', 0.35)) * SR))]; t = len(out[0]) / SR; lines = []
     for i, ln in enumerate(S['lines']):
         t0 = time.time()
-        wav, sr, _ = tts.infer(ref_file=ref, ref_text=ref_text, gen_text=ln['say'], nfe_step=nfe, cfg_strength=cfg, speed=spd, seed=7 + i, show_info=lambda *a, **k: None)
+        wav, sr, _ = tts.infer(ref_file=ref, ref_text=ref_text, gen_text=spoken(ln['say']), nfe_step=nfe, cfg_strength=cfg, speed=spd, seed=7 + i, show_info=lambda *a, **k: None)
         x = trim(np.asarray(wav, dtype=np.float32)); n = len(x) / SR
         lines.append({'i': i, 'text': ln['text'], 'start': round(t, 3), 'end': round(t + n, 3)})
         print(f'{i:2d} {t:6.2f}-{t + n:6.2f}  ({time.time() - t0:4.0f}s)  {ln["text"]}', flush=True)
