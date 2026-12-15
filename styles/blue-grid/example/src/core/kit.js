@@ -297,5 +297,5 @@ export function cover(cv, handleText = '') {
     if (cv.chip) { const cw = measure(cv.chip, `800 22px ${SANS}`) + 36; rr(X + 205, Y + 70, Math.min(cw, 180), 46, 23); ctx.fillStyle = C.lime; ctx.fill(); txt(cv.chip, X + 205 + Math.min(cw, 180) / 2, Y + 94, { font: `800 ${cw > 180 ? 17 : 22}px ${SANS}`, fill: C.ink, align: 'center' }); }
     if (cv.sub) wrap(cv.sub, 170, `700 20px ${SANS}`).slice(0, 2).forEach((s, i) => txt(s, X + 207, Y + 150 + i * 26, { font: `700 20px ${SANS}`, fill: C.sub }));
   }, { r: 28, border: C.dark, bw: 5 });
-  handle(theme, handleText); avatar(theme, 636, 1122, 52, 0.3, 0);
+  handle(theme, handleText);
 }

@@ -1,3 +1,10 @@
+LATEST OVERRIDE (16 Dec 2026, my words: "voice Hindi/Hinglish, mera character, mere voice jaisa"): this block WINS over every older line below about language, voice, avatar and voice commands.
+- LANGUAGE is HINGLISH again (Roman Hinglish captions and title; Devanagari "say" text for the voice). Delhi-style standard Hindi, NOT Bihari/regional. Script style = the Sagar explainer: a short story hook, then 3 simple steps, no income promises, every fact from a source.
+- VOICE = Sagar's own tone, made by `bash tools/make_voice.sh <project>` (about 2 minutes: Kokoro hm_omega -> livelier pitch -> OpenVoice tone of voice/myvoice.wav -> soft clean master). First run `bash tools/setup_openvoice.sh` once per session. In script.json set "voice":"hm_omega","speed":1.24,"fx":"","lead":0.3,"outro":0.9 and on EVERY line "break":true, "gap":0.3 (line ends with a comma) or 0.55 (line ends with . ? !). Every line has "text" (Roman) and "say" (Devanagari) with the SAME word count. If make_voice fails, stop and report; do not use any other voice.
+- PRONUNCIATION in "say": Claude = क्लौद, GitHub = गिट्हब. Check any other English word with `python3 -c` through kokoro_onnx Tokenizer().phonemize(word,'hi') and respell until it reads right (long vowels: ौ for aw, ो for oh).
+- CHARACTER: the explainer is Sagar's own cartoon (assets/sagar.png, bottom right, large, talking mouth). It is already built into the Blue Grid example (src/main.js explainer()); do not replace it with the small round avatar.
+- Voice/cover/character files are in the repo already: voice/myvoice.wav, styles/blue-grid/example/assets/sagar.png.
+
 Make and publish today's YouTube Short (and the same video as an Instagram Reel) for my channel, completely on your own, using the faceless-shorts skill. Never ask me anything during this run: make every decision yourself. If a step fails, stop before publishing and tell me which step failed and why. Never publish a half-finished or unchecked video.
 
 FIXED SETUP (do not re-ask)
