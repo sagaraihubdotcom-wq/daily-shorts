@@ -1,0 +1,6 @@
+{"date":"2026-12-16","slug":"sagar-website","title":"How a freelancer builds a website in 10 minutes with Claude",
+"what":"You can get a simple, free portfolio website live in about 10 minutes: ask Claude to write a one-page site, save it as index.html in a GitHub repository, and turn on GitHub Pages to publish it.",
+"why":"Many freelancers lose clients because they have no website to show their work. A free one-page site gives you a link you can put in your bio, proposals and DMs.",
+"steps":["Ask Claude to write a one-page portfolio website in a single HTML file: your name, what you do, 3 services, your work, and a contact button.","Create a free GitHub account and a new public repository.","Upload the HTML file to the repository and name it index.html.","Open the repository Settings, go to Pages, choose the main branch and Save.","Wait a minute or two. GitHub shows your live link. Add it to your Instagram bio and proposals."],
+"links":[{"label":"GitHub Pages quickstart","url":"https://docs.github.com/en/pages/quickstart"}],
+"note":"Free, but check the result on your phone before sharing. Do not promise income from it.","sources":["https://docs.github.com/en/pages/quickstart"]}
