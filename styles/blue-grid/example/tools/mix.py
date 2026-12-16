@@ -193,7 +193,7 @@ def music_lofi():
         if b % 2 == 1:                                                            # glock answer every other bar
             for k, f in enumerate([GLOCK[2], GLOCK[1], GLOCK[3]]):
                 i = st + int((2.5 + k * 0.5) * beat * SR); bl = _bell(f, 1.2, 0.13); n = max(0, min(len(bl), N - i)); x[i:i + n] += bl[:n]
-    x += hp(lp(noise(DUR + 0.1)[:N], 6000), 900) * 0.012                         # vinyl hiss
+    x += hp(lp(noise(DUR + 0.2)[:N], 6000), 900) * 0.012                         # vinyl hiss
     for i in rng.integers(0, N - 200, int(DUR * 3)): x[i:i + 60] += rng.standard_normal(60) * 0.05   # crackle
     pump = 1 - 0.35 * np.clip(signal.lfilter([0.002], [1, -0.998], kick) * 40, 0, 1)
     x = lp(x, 11000) * pump
