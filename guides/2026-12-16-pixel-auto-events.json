@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-16",
+ "slug": "pixel-auto-events",
+ "title": "Meta Pixel automatic events: check the notice before it turns on",
+ "what": "Meta is bringing AI-powered automatic events to existing Pixels. It detects actions on your website and adds standard events such as Lead or Purchase without code. Existing Pixels get a notice with a date, and can turn it on or opt out.",
+ "why": "A wrongly labelled action (for example, a menu click counted as a Lead) can make your reports and ad optimisation misleading.",
+ "steps": [
+  "Open Meta Events Manager, go to Datasets and choose your Pixel.",
+  "Open Settings and look for the Automatic events control or notice. Note the date on your own notice.",
+  "Choose: 'Turn on now' if you want it, or 'Opt out' if you do not. Check every Pixel separately.",
+  "Review events that were already detected and switch off any that are wrong. Opting out does not remove existing events.",
+  "Keep checking new events in Events Manager."
+ ],
+ "links": [
+  {
+   "label": "Meta Help: set up automatic events",
+   "url": "https://en-gb.facebook.com/business/help/555177831677798"
+  }
+ ],
+ "note": "Dates and menu labels can differ between accounts. Some Pixels show 7 January 2027; check your own notice. Not every account may have a notice yet.",
+ "sources": [
+  "https://en-gb.facebook.com/business/help/555177831677798",
+  "https://adsuploader.com/blog/meta-ads-updates",
+  "https://bolsteredmedia.com/blogs/insights/meta-automatic-events-pixel-january-2027",
+  "https://digiamenity.com/meta-automatic-events/"
+ ]
+}
