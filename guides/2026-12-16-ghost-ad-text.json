@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-16",
+ "slug": "ghost-ad-text",
+ "title": "Meta ads: check for ad text you never wrote",
+ "what": "Meta ads expert Jon Loomer reported AI-style primary text running in nine of his active ads even though he had turned AI text options off. A Text breakdown shows which text lines actually ran.",
+ "why": "A line you never approved can carry a tone, emoji or promise that is not yours, and you pay for it.",
+ "steps": [
+  "In Meta Ads Manager, open the Ads level (the Dynamic Creative Element breakdowns appear only there).",
+  "Open the Breakdown dropdown (between Columns and Reports), choose Dynamic Creative Element, then Text.",
+  "Read every text line. Note any line you did not write. The breakdown shows variations when an ad has more than one text.",
+  "For an affected ad, do not duplicate it. Create a new ad from scratch with the AI text options switched off.",
+  "After about a week, run the Text breakdown again and check that only your own copy appears."
+ ],
+ "links": [
+  {"label": "Jon Loomer: Meta may be using AI text you turned off", "url": "https://www.jonloomer.com/meta-ai-generated-text-turned-off/"},
+  {"label": "Jon Loomer: guide to breakdowns in Ads Manager", "url": "https://www.jonloomer.com/breakdowns-meta-ads-manager/"}
+ ],
+ "note": "This is one advertiser's report and Meta has not confirmed it. The link between duplicating ads and the leftover text is his theory. Menu labels can differ between accounts.",
+ "sources": [
+  "https://www.jonloomer.com/meta-ai-generated-text-turned-off/",
+  "https://www.jonloomer.com/breakdowns-meta-ads-manager/",
+  "https://www.jxtgroup.com/this-week-google-meta-ads-dec-14-2026/"
+ ]
+}
