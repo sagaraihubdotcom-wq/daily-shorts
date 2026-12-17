@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-17",
+ "slug": "maps-whatsapp-button",
+ "title": "Add a WhatsApp Message button to your Google Business Profile",
+ "what": "If you set up chat on your verified Google Business Profile, customers on Google Maps can see a Message button beside Call that opens WhatsApp.",
+ "why": "Some customers would rather send a message than call, especially late in the day.",
+ "steps": [
+  "Open your verified Business Profile (on Google Search or Maps, signed in with the account that manages it).",
+  "Click Edit profile, then Contact.",
+  "Next to Chat, select Edit and choose WhatsApp.",
+  "Enter your click-to-chat link: https://wa.me/91XXXXXXXXXX (country code 91, then your number; no +, spaces, dashes, brackets or leading zeros).",
+  "Click Save, then check your listing on Google Maps and send yourself a test message."
+ ],
+ "links": [
+  {"label": "Google Help: Chat with customers from your Business Profile", "url": "https://support.google.com/business/answer/15013580"},
+  {"label": "WhatsApp Help: click to chat", "url": "https://faq.whatsapp.com/5913398998672934"}
+ ],
+ "note": "Google says chat is available only in select regions and may not appear for every profile.",
+ "sources": [
+  "https://support.google.com/business/answer/15013580",
+  "https://faq.whatsapp.com/5913398998672934",
+  "https://seroundtable.com/google-maps-messaging-android-ios-42472.html"
+ ]
+}
