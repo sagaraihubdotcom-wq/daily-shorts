@@ -95,3 +95,5 @@ STEP 8. Report. Send me one short message with SendUserMessage: the title, the Y
 ## STORY SCENE 3D (17 Dec 2026): the visual style for client-story reels
 The user approved this look ("aise hi video banani hain"). Reference: styles/story-scene/STYLE.md and style-sheet.png.
 Every story video shows the places and people it talks about (shop, Mama ji, Sharma ji, Sagar) in 3D scenes with the tag + dots on top and bottom captions. Copy styles/story-scene/example, keep the cast looks from src/core/cast.js. Voice: ElevenLabs (voice Prabhat Pro Txn3cuopIcNqgKUZeDoT, eleven_v4, ONE generation per video, few credits) while the free credits last; otherwise the cloned-voice chain.
+
+HOOK RULE (17 Dec 2026, from the user): every video STARTS with a hook in the first 2 seconds: the most surprising line or result first (e.g. "Ek mithai wale ne 5000 ads mein jala diye, phir..." / "Is dukaan ke bahar line kaise lagi?"), shown with a strong visual and the key word in yellow. Then tell the story. Never begin with a slow intro.
