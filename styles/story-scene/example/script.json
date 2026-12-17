@@ -1,0 +1,53 @@
+{
+ "title": "Sharma ji ki dukaan #shorts",
+ "handle": "@i.mrsagar",
+ "voice": "hm_omega",
+ "lead": 0.3,
+ "outro": 0.8,
+ "gap": 0.3,
+ "music": "none",
+ "lines": [
+  {
+   "text": "Sharma ji ki mithai ki dukaan thi, bahut badhiya.",
+   "say": "शर्मा जी की मिठाई की दुकान थी, बहुत बढ़िया।",
+   "caps": "Sharma ji ki | *mithai ki dukaan",
+   "gap": 0.3,
+   "break": true
+  },
+  {
+   "text": "Lekin customer? Bas gine-chune.",
+   "say": "लेकिन कस्टमर? बस गिने-चुने।",
+   "caps": "Lekin *customer? | Bas gine-chune.",
+   "gap": 0.3,
+   "break": true
+  },
+  {
+   "text": "Ek din Sagar ke paas aaye, bole, ads chalao.",
+   "say": "एक दिन सागर के पास आए, बोले, ऐड्स चलाओ।",
+   "caps": "Sagar ke paas aaye, | bole, *ads chalao.",
+   "gap": 0.3,
+   "break": true
+  },
+  {
+   "text": "Sagar ne dukaan ke aas-paas ke logon ko target kiya.",
+   "say": "सागर ने दुकान के आस-पास के लोगों को टारगेट किया।",
+   "caps": "Aas-paas ke logon ko | *target kiya.",
+   "gap": 0.3,
+   "break": true
+  },
+  {
+   "text": "Ek hafte mein dukaan ke bahar line lag gayi.",
+   "say": "एक हफ़्ते में दुकान के बाहर लाइन लग गई।",
+   "caps": "Dukaan ke bahar | *line lag gayi.",
+   "gap": 0.3,
+   "break": true
+  },
+  {
+   "text": "Yaad rakho, ad wahan dikhao jahan aapka customer hai.",
+   "say": "याद रखो, ऐड वहाँ दिखाओ जहाँ आपका कस्टमर है।",
+   "caps": "Ad wahan dikhao | jahan *aapka customer hai.",
+   "gap": 0.3,
+   "break": true
+  }
+ ]
+}

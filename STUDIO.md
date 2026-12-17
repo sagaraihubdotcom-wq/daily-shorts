@@ -17,3 +17,7 @@ Do NOT message the owner after normal runs. Message only when something fails or
 
 ## Self-improvement
 Each run reads _studio_log.md, notes what performed best (views, retention if readable) and adapts hooks and topics. Keep a short list of proven hook formulas at the bottom of _studio_log.md.
+
+## STORY SCENE 3D (17 Dec 2026): the visual style for client-story reels
+The user approved this look ("aise hi video banani hain"). Reference: styles/story-scene/STYLE.md and style-sheet.png.
+Every story video shows the places and people it talks about (shop, Mama ji, Sharma ji, Sagar) in 3D scenes with the tag + dots on top and bottom captions. Copy styles/story-scene/example, keep the cast looks from src/core/cast.js. Voice: ElevenLabs (voice Prabhat Pro Txn3cuopIcNqgKUZeDoT, eleven_v4, ONE generation per video, few credits) while the free credits last; otherwise the cloned-voice chain.
