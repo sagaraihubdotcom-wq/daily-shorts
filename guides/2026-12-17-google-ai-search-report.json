@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-17",
+ "slug": "google-ai-search-report",
+ "title": "See if Google's AI shows your website (free report)",
+ "what": "Search Console's Generative AI performance report shows clicks, impressions and CTR for links to your site in AI Overviews and AI Mode.",
+ "why": "Google can answer a question on the results page itself, so it helps to know whether your pages appear in those AI answers and whether people click.",
+ "steps": [
+  "Open Google Search Console and choose your verified website (property).",
+  "Go to Performance > Search results > Generative AI.",
+  "Read Impressions (how often your link was shown in an AI feature), Clicks and CTR.",
+  "Open the Pages table to see which pages appear; improve the title and the first answer on pages with many impressions and few clicks.",
+  "Optional: link Search Console to Google Analytics, then open Reports > Search Console > Generative AI (you may need to publish the Search Console collection first)."
+ ],
+ "links": [
+  {
+   "label": "Search Console Help: Generative AI performance report",
+   "url": "https://support.google.com/webmasters/answer/16984139"
+  },
+  {
+   "label": "Analytics Help: Generative AI report",
+   "url": "https://support.google.com/analytics/answer/19061024"
+  }
+ ],
+ "note": "If the report is missing, your site usually hasn't had enough impressions in AI features yet. It does not show the exact queries people typed.",
+ "sources": [
+  "https://support.google.com/webmasters/answer/16984139",
+  "https://support.google.com/analytics/answer/9164320",
+  "https://support.google.com/analytics/answer/19061024",
+  "https://www.searchenginejournal.com/google-ai-overview-ai-mode-clicks-ga4-search-console-api/601140/"
+ ]
+}
