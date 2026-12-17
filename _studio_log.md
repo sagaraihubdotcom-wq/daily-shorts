@@ -13,3 +13,9 @@
 - Competitor research: searches returned no usable recent Indian creator posts; used question hook, mid re-hook and honest "report may be missing" beat.
 - QA fixed: empty first frame (hook now starts sharp), count-up without comma, narrator touching the cover card.
 - Hook formulas in use: personal yes/no question; money or risk already running on your account; dated change that affects you.
+
+## 2026-12-17 evening: maps-whatsapp-button (blue-grid, 71 s YT / 77 s IG)
+- Why: loss hook ("your customer saw your shop and messaged someone else"), Google's Nov 2026 Maps Message button, 3 free-to-try steps any local business can do the same day.
+- Competitor research: searches returned agency blogs and how-to guides, no usable Indian creator posts; used loss hook, mid re-hook on the link mistake, honest "select regions" beat.
+- QA fixed: narrator overlapping the cover card, mostly empty card openings, unclear spoken "ikyanave" (now "nine one") and "WhatsApp link" at the end of the recap (reworded).
+- Voice tip: Kokoro Hindi garbles a sentence-final "WhatsApp link"; "WhatsApp link jodo" reads better. Spot-check numbers and last words with Whisper.
