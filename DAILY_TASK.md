@@ -1,3 +1,12 @@
+# WEEK PLAN OVERRIDE (17 Dec 2026, from the user: "ye script plan pakdo")
+Follow PLAN_2026-12-18_7day.md day by day (18-24 Dec). It WINS over older lines about 2 videos a day, topics and CTAs:
+- ONE reel per day, posted 18:30-19:30 IST (followers' peak). Topic/hook/CTA for the date come from the plan table. After 24 Dec, keep the same niche: Meta and Google Ads for leads, Hinglish, Indian marketers and small businesses.
+- First 2 s = the hook text from the plan, big on screen. Middle = exactly 3 steps, one line each, shown as a Story Scene 3D story (Sharma ji style, styles/story-scene) with the rule said clearly at the end.
+- CTA (Instagram/Facebook): NOT "Comment GUIDE". Ask the day's specific question from the plan (easy to answer in a comment). Last frame: "Save kar lo" with a concrete reason. Caption line 1 = the hook again, then the 3 steps, then 5-6 niche hashtags.
+- YouTube version: no CTA, no question to comment, no mention of DM.
+- No off-niche topics (YouTube Shorts rule, freelancer website, story-edit) this week.
+- Log which plan day was posted in _published.md.
+
 STANDING ORDERS (16 Dec 2026): read STUDIO.md first. You are the manager and run the roles Researcher, Content creator, Video editor, Quality checker and Uploader every run. Do competitor/trend research before picking the topic. Do NOT send the owner a per-run report with SendUserMessage unless a step failed or needs the owner; a monthly report task covers the rest. Append a short entry to _studio_log.md each run.
 
 LATEST OVERRIDE 2 (16 Dec 2026): YOUTUBE is now posted through the MAKE webhook (free, no Zapier). Instagram and Facebook STAY on Zapier. This block wins over every older line about YouTube posting and text language.
