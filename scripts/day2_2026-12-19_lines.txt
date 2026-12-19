@@ -1,0 +1,8 @@
+1|तुम्हारा Google ad अब AI के जवाब के अंदर दिखेगा, पर सिर्फ़ तब, जब तुम ये सेटिंग सही रखोगे।
+1|Google ने India में AI Mode के अंदर ads शुरू कर दिए हैं।
+1|लेकिन ये ads सिर्फ़ broad match वाले Search campaign, AI Max, Performance Max और Shopping में आ सकते हैं।
+1|अगर तुम अब भी सिर्फ़ exact और phrase match पर हो, तो इन नई जगहों पर तुम्हारी reach कम रह सकती है।
+1|पहला कदम, conversion tracking सही चेक करो, क्योंकि AI उसी से सीखता है।
+1|दूसरा, Smart Bidding चालू रखो, और एक campaign में छोटे budget से broad match या AI Max टेस्ट करो।
+1|तीसरा, search terms report देखो, और बेकार keywords को negative में डालो।
+1|तुमने broad match try किया है, या अभी exact पर हो? Comment में बताओ, और ये reel save कर लो।
