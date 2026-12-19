@@ -19,3 +19,4 @@
 - Competitor research: searches returned agency blogs and how-to guides, no usable Indian creator posts; used loss hook, mid re-hook on the link mistake, honest "select regions" beat.
 - QA fixed: narrator overlapping the cover card, mostly empty card openings, unclear spoken "ikyanave" (now "nine one") and "WhatsApp link" at the end of the recap (reworded).
 - Voice tip: Kokoro Hindi garbles a sentence-final "WhatsApp link"; "WhatsApp link jodo" reads better. Spot-check numbers and last words with Whisper.
+- 2026-12-19: published ready bundle Plan Day 2 (YouTube via Make, IG reel DhIYMDmtdRX, FB video). Next: Day 3.
