@@ -20,3 +20,4 @@ date | topic | style | title | YouTube link | Instagram link | Facebook
 
 - 2026-12-19: Plan Day 1 skipped (user posted it himself). Day 2 reel prepared in ready/2026-12-19/ (ElevenLabs voice). Long video 2026-12-18-long scheduled upload FAILED (usage limit); waiting for user's choice of time.
 2026-12-19 | Plan Day 2: Google AI Mode ads, broad match/AI Max + Smart Bidding checklist (ready bundle, Hinglish) | blue-grid | Your Google Ad Will Show Inside AI Answers: Check This #shorts | posted via Make | https://www.instagram.com/reel/DhIYMDmtdRX/ (pinned comment added) | facebook posted
+2026-12-20 | Plan Day 3: Meta Pixel automatic events AI, 3-step check (Story Scene 3D, cloned voice, Hinglish) | story-scene | Is Meta AI Adding Events to Your Pixel? Check This #shorts | posted via Make | https://www.instagram.com/reel/DhLAiEgNmbQ/ (comment added) | facebook posted

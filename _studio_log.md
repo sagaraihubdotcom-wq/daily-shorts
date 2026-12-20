@@ -20,3 +20,8 @@
 - QA fixed: narrator overlapping the cover card, mostly empty card openings, unclear spoken "ikyanave" (now "nine one") and "WhatsApp link" at the end of the recap (reworded).
 - Voice tip: Kokoro Hindi garbles a sentence-final "WhatsApp link"; "WhatsApp link jodo" reads better. Spot-check numbers and last words with Whisper.
 - 2026-12-19: published ready bundle Plan Day 2 (YouTube via Make, IG reel DhIYMDmtdRX, FB video). Next: Day 3.
+
+## 2026-12-20 evening: Plan Day 3 pixel-auto-events (story-scene 3D, 46 s IG / 36.7 s YT)
+- Why: plan day 3 hook "Pixel mein AI khud events add kar raha hai"; Sharma ji story + 3 checks, specific comment question CTA.
+- Made live (no ready bundle). Voice chain needed a torch.jit.script shim for OpenVoice (torch 2.16); software-GL render took ~8 min.
+- Cover built with Pillow from a hook frame. Posted: YouTube via Make, IG reel DhLAiEgNmbQ (pinned-style comment added), FB video.
