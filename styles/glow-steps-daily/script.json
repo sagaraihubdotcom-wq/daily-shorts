@@ -1,0 +1,80 @@
+{
+ "title": "Why Your Meta Ad Leads Suddenly Drop #shorts",
+ "handle": "@i.mrsagar",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.22,
+ "music": "bed",
+ "sources": [
+  "Jon Loomer, 'Creative Fatigue in Meta Ads' and 'Meta Andromeda creative diversification': fatigue = audience has seen the ad too often; Meta's official recommendation is creative diversification",
+  "Clutch, Segwise and DMEXCO coverage of Meta's Andromeda update: near-identical ads can be treated as one creative entity"
+ ],
+ "lines": [
+  {
+   "text": "Yesterday your leads were coming in. Today your Meta ad suddenly went cold?",
+   "caps": "*Yesterday your leads | were coming *in. | Today your *Meta ad | suddenly went *cold?"
+  },
+  {
+   "text": "Same budget, same audience, but leads dropped.",
+   "caps": "Same *budget, | same *audience, | but leads *dropped."
+  },
+  {
+   "text": "And you think, raise the budget. But the real reason is something else.",
+   "caps": "And you *think, | raise the *budget. | But the *real reason | is something *else."
+  },
+  {
+   "text": "The ad isn't the problem. Your creative is tired.",
+   "caps": "The ad *isn't | the *problem. | Your *creative | is *tired."
+  },
+  {
+   "text": "This is called creative fatigue.",
+   "caps": "This is *called | creative *fatigue."
+  },
+  {
+   "text": "Frequency means how many times one person has seen your ad.",
+   "caps": "*Frequency means | how many *times | one *person | has seen your *ad."
+  },
+  {
+   "text": "When the same people see the same ad again and again, they start ignoring it.",
+   "caps": "When the *same people | see the same *ad | again and *again, | they start *ignoring it."
+  },
+  {
+   "text": "In Ads Manager's Delivery column, you may even see a Creative Fatigue message.",
+   "caps": "In Ads *Manager's | *Delivery column, | you may *even see | a Creative *Fatigue message."
+  },
+  {
+   "text": "And what do people do? Make ten hooks from one video.",
+   "caps": "And what do *people do? | Make *ten hooks | from one *video."
+  },
+  {
+   "text": "Meta may see those as almost the same ad, so it learns nothing new.",
+   "caps": "*Meta may see those | as *almost the same ad, | so it *learns | nothing new."
+  },
+  {
+   "text": "Meta itself says: use different creatives.",
+   "caps": "*Meta itself says: | use *different creatives."
+  },
+  {
+   "text": "So do three things. First, check your frequency.",
+   "caps": "So do *three things. | *First, check | your *frequency."
+  },
+  {
+   "text": "Second, test a new angle every week: problem, proof, or offer.",
+   "caps": "*Second, test a | new *angle every week: | *problem, proof, | or *offer."
+  },
+  {
+   "text": "Third, change the format: video, image, or carousel.",
+   "caps": "*Third, change the | *format: video, | image, or *carousel."
+  },
+  {
+   "text": "Remember, don't make fewer ads. Make different ads.",
+   "caps": "*Remember, don't make | *fewer ads. | Make *different ads."
+  },
+  {
+   "text": "How old are your ads? Comment below.",
+   "caps": "How *old are your ads? | *Comment below."
+  }
+ ]
+}

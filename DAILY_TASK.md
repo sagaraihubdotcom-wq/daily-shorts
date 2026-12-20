@@ -108,3 +108,11 @@ Every story video shows the places and people it talks about (shop, Mama ji, Sha
 HOOK RULE (17 Dec 2026, from the user): every video STARTS with a hook in the first 2 seconds: the most surprising line or result first (e.g. "Ek mithai wale ne 5000 ads mein jala diye, phir..." / "Is dukaan ke bahar line kaise lagi?"), shown with a strong visual and the key word in yellow. Then tell the story. Never begin with a slow intro.
 
 YOUTUBE DESCRIPTION SAFETY (18 Dec 2026): Make deactivated itself twice with "[400] invalid video description" and YouTube uploads silently stopped from 16 Dec. YouTube rejects descriptions/titles containing the characters < or > (e.g. menu paths like "Settings > Customer retention" or arrows). In the title, description and tags sent to the Make webhook NEVER use < > or arrows; write "Settings, then Customer retention" instead. Keep description under 4000 characters, tags under 400 characters total, plain text only.
+
+# STYLE + TIME OVERRIDE (20 Dec 2026, from the user: "is type ki reels viral hook ke sath daily dalo 7 pm") , WINS over older lines
+- New look = **Glow Steps** (dark emerald stage, floating cards, blur-ahead captions, one green word). Reference project: styles/glow-steps-daily/ (src/shots.js is Day 1 = a worked example; script.json shows caps format). NO characters (no Sagar, no Sharma ji, no avatar).
+- Plan = PLAN_2026-12-21_7day_faceless.md (Day 1 = 21 Dec ... Day 7 = 27 Dec). After 27 Dec keep the niche (Meta and Google Ads, lead generation).
+- Post time: 19:00 IST (the task starts about 18:40 and must publish by 19:15).
+- Voice = free local Kokoro (`am_michael`, speed 1.08) via the faceless-shorts skill `voice.py` + `words.py`; language ENGLISH for voice, captions, on-screen text. No ElevenLabs.
+- HOOK RULE: first 2 seconds = a scroll-stopping hook (a bold pain question or a surprising claim about the viewer's leads/ads, with a number or contradiction), as in the plan table.
+- Bundle file names: f<N>-ig.mp4 (with the CTA question as the last line), f<N>-yt.mp4 (no CTA line), f<N>-cover.jpg, meta.json. YouTube version: no CTA, no comment question, no DM mention.
