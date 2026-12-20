@@ -1,0 +1,9 @@
+{
+ "plan_day": 3,
+ "yt_title": "Is Meta AI Adding Events to Your Pixel? Check This #shorts",
+ "yt_description": "Meta is rolling out automatic events for existing Pixels. AI detects actions on your website, such as a Lead or a Purchase, and adds standard events without code. If an action is labelled wrongly, for example a menu click counted as a Lead, your reports and ad optimisation can mislead you. Quick check: 1) In Events Manager, open Datasets, choose your Pixel and open Settings. 2) Find the Automatic events notice, note the date on your own notice, and opt out if you do not want it. 3) Review the events that were already added and switch off the wrong ones. Dates and menu labels can differ between accounts; check your own notice. (Example numbers are for illustration only.)\n\n#metaads #metapixel #digitalmarketing #facebookads #leadgeneration",
+ "yt_tags": "meta pixel,automatic events,events manager,meta ads,facebook ads,lead generation,digital marketing,conversion tracking",
+ "ig_caption": "Tumhare Pixel mein AI khud events add kar raha hai — pata hai? 👇\n\n1️⃣ Events Manager > Datasets > apna Pixel > Settings kholo\n2️⃣ Automatic events ka notice dekho, apni date note karo, chaho to opt out karo\n3️⃣ AI ne jo events jode, unhe check karo — galat wale band karo\n\nSave kar lo, ad chalane se pehle dekhna 🔖\nSettings khol ke dekho aur batao — tumhare account mein ye option aaya ya nahi? Comment karo.\n\n#metaads #metapixel #facebookads #digitalmarketing #leadgeneration #smallbusinessindia",
+ "pinned_comment": "Tumhare Pixel Settings mein Automatic events ka notice dikha? Haan ya nahi comment karo, main agle reel mein iska next step dunga 👇",
+ "sources": ["https://en-gb.facebook.com/business/help/555177831677798", "https://www.jonloomer.com/meta-automatic-events-feature/", "https://bolsteredmedia.com/blogs/insights/meta-automatic-events-pixel-january-2027"]
+}
