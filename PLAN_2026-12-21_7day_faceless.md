@@ -1,0 +1,14 @@
+# 7-day faceless plan (21-27 Dec 2026): no Sharma ji, no Sagar. Blue Grid style, ElevenLabs voice, lo-fi bed + SFX
+Niche: advanced digital marketing for Indian marketers / freelancers / business owners. Hinglish video, English title/description/tags. YouTube version has no CTA; IG/FB version ends with the day's question.
+
+| Day | Date | Topic | Hook line | Question (IG/FB only) |
+|---|---|---|---|---|
+| 1 | Mon 21 Dec | Meta ads creative fatigue + creative diversification | Kal tak leads aa rahe the, aaj Meta ad achanak kyun thanda pad gaya? | Tumhare ads kitne din purane hain? |
+| 2 | Tue 22 Dec | Google Ads search terms report: wasted spend, negative keywords | Tumhara Google Ads budget kis search par jal raha hai, dekha kabhi? | Last search terms report kab dekha? |
+| 3 | Wed 23 Dec | Click to lead leak: form vs WhatsApp button, page speed | 100 click aaye, lead sirf 3. Baaki 97 kahan gaye? | Form ya WhatsApp, kya zyada chalta hai? |
+| 4 | Thu 24 Dec | Speed to lead: reply within 5 minutes | Lead ko 5 minute mein reply nahi kiya, to wo competitor ke paas gaya | Tum lead ko kitni der mein reply karte ho? |
+| 5 | Fri 25 Dec | Retargeting: 3 audiences (viewers, visitors, add to cart/enquiry) | Jo log tumhari site se wapas chale gaye, unhe wapas kaise laoge? | Retargeting chala rahe ho ya nahi? |
+| 6 | Sat 26 Dec | CPL vs cost per qualified lead | Sasta lead sabse mehenga hota hai, agar wo kaam ka na ho | Tumhara CPL kitna hai aur qualified kitne? |
+| 7 | Sun 27 Dec | Weekly recap: 6 fixes as a checklist | Ek hafte ka marketing checklist, 60 second mein | Kaun sa fix pehle try karoge? |
+
+Rules: facts checked via search each day (sources in script.json), illustrative numbers carry an EXAMPLE label, no income promises. Hook in first 2 s. 60-90 s. One ElevenLabs generation per reel (about 830 credits each).
