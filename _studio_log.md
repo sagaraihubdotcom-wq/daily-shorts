@@ -25,3 +25,6 @@
 - Why: plan day 3 hook "Pixel mein AI khud events add kar raha hai"; Sharma ji story + 3 checks, specific comment question CTA.
 - Made live (no ready bundle). Voice chain needed a torch.jit.script shim for OpenVoice (torch 2.16); software-GL render took ~8 min.
 - Cover built with Pillow from a hook frame. Posted: YouTube via Make, IG reel DhLAiEgNmbQ (pinned-style comment added), FB video.
+
+## 2026-12-21 evening: faceless plan Day 1 creative-fatigue (glow-steps ready bundle)
+- Published ready/2026-12-21 about 19:00 IST: YouTube via Make (Accepted), IG reel DhNkq0BC7Gr with comment, FB video. Next: Day 2.
