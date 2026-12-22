@@ -116,3 +116,13 @@ YOUTUBE DESCRIPTION SAFETY (18 Dec 2026): Make deactivated itself twice with "[4
 - Voice = free local Kokoro (`am_michael`, speed 1.08) via the faceless-shorts skill `voice.py` + `words.py`; language ENGLISH for voice, captions, on-screen text. No ElevenLabs.
 - HOOK RULE: first 2 seconds = a scroll-stopping hook (a bold pain question or a surprising claim about the viewer's leads/ads, with a number or contradiction), as in the plan table.
 - Bundle file names: f<N>-ig.mp4 (with the CTA question as the last line), f<N>-yt.mp4 (no CTA line), f<N>-cover.jpg, meta.json. YouTube version: no CTA, no comment question, no DM mention.
+
+## HOOK LESSON (22 Dec 2026, from Day 1 analytics: 89.8% skipped)
+Day 1 opened with a dark near-empty frame, a small card, a small caption and a soft 2-sentence line; the punch came after 4-5 s. Rules from now:
+- Frame 0 must already show a HUGE element (150px number or 3-word headline, e.g. a rupee counter that slams up) plus motion; no empty/dark opening.
+- First spoken line starts at <=0.15 s, is ONE short punchy sentence (max ~9 words) that states the loss/shock/promise. No "Yesterday..." warm-ups.
+- Cards/text big (fill the width), a new visual every 2-3 s, first 3 s must have 2 cuts/pops.
+- Total length 40-48 s (shorter = higher completion), voice speed 1.12.
+- Cover = big headline top, big number middle (see ready/2026-12-22/f2-cover.jpg).
+- IG CTA: comment question + "Save kar lo".
+Reference build: styles/glow-steps-daily (Day 2 shots.js).

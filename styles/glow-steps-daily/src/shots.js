@@ -1,4 +1,4 @@
-// DAY 1 (English): why Meta ad leads suddenly drop. Glow Steps look: dark emerald stage, floating cards, one green word.
+// DAY 2: Google Ads search terms report / negative keywords. Glow Steps look: dark emerald stage, floating cards, one green word.
 import { ctx, C, W, H, SANS, MONO, clamp, lerp, seg, eo, eio, eob, txt, rr, circle, L, Le, Wd, T } from './core/lib.js';
 import * as K from './core/kit.js';
 
@@ -23,136 +23,107 @@ export function buildShots() {
     ctx.restore();
   };
 
-  // 1 HOOK: leads chart falls
-  shot(0, [['Yesterday'], ['cold'], ['Meta']], { zoom: 0.045, glow: 0.55 }, (lt, d, t, w) => {
-    K.win({ x: 60, y: 370, w: 600, h: 470, rot: -0.01, title: 'ads manager · leads per day', a: eo(seg(lt, 0, 0.3)) }, () => {
-      const vals = [22, 24, 23, 25, 21, 12, 6], k = eo(seg(lt, w[1] - 0.6, w[1] + 0.5));
-      txt('LEADS', 28, 36, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 });
-      txt(String(Math.round(lerp(24, 6, k))), 28, 100, { font: `800 72px ${SANS}`, fill: k > 0.5 ? C.clay : C.text, track: -2 });
-      txt('EXAMPLE', 572, 36, { font: `500 12px ${MONO}`, fill: C.faint, align: 'right', track: 1.5 });
-      vals.forEach((v, i) => { const kk = eo(seg(lt, 0.3 + i * 0.12, 0.7 + i * 0.12)), hh = v * 9.2 * kk, x = 34 + i * 76; rr(x, 420 - hh, 52, hh, 8); ctx.fillStyle = i >= 5 ? C.clay : C.green; ctx.fill(); });
-    });
-    K.tag('LEADS: COLD', 360, 905, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
-  }, [[1, 'thud', 0.6], [2, 'pop', 0.4]]);
 
-  // 2 same budget / audience
-  shot(1, [['budget'], ['audience'], ['dropped']], {}, (lt, d, t, w) => {
-    K.win({ x: 60, y: 380, w: 600, h: 400, rot: 0.01, title: 'campaign settings', a: eo(seg(lt, 0, 0.3)) }, () => {
-      [['Daily budget', '₹500', w[0]], ['Audience', 'Same as before', w[1]]].forEach(([a, b, wt], i) => {
-        const y = 24 + i * 100, k = eo(seg(lt, wt - 0.1, wt + 0.25));
-        ctx.save(); ctx.globalAlpha *= 0.3 + 0.7 * k; rr(22, y, 556, 82, 16); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
-        txt(a, 44, y + 30, { font: `500 17px ${SANS}`, fill: C.sub }); txt(b, 44, y + 62, { font: `800 28px ${SANS}`, fill: C.text }); ctx.restore();
-        K.tag('SAME', 540, y + 41, { k: k, a: 1 });
-      });
-      txt('LEADS', 28, 262, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 });
-      txt('24 → 9', 28, 330, { font: `800 60px ${SANS}`, fill: C.clay, track: -1.5, alpha: eo(seg(lt, w[2] - 0.1, w[2] + 0.3)) });
-    });
-  }, [[0, 'pop'], [1, 'pop'], [2, 'thud', 0.6]]);
+  const row=(x,y,w,term,clicks,cost,conv,k,bad)=>{ if(k<=0) return; ctx.save(); ctx.globalAlpha*=clamp(k); rr(x,y,w,64,12); ctx.fillStyle=C.panel2; ctx.fill(); ctx.strokeStyle=bad?C.clay:C.line; ctx.lineWidth=bad?2:1.2; ctx.stroke();
+    txt(term,x+18,y+40,{font:`700 22px ${SANS}`,fill:bad?C.clay:C.text}); txt(clicks,x+w-250,y+40,{font:`500 18px ${MONO}`,fill:C.sub}); txt(cost,x+w-165,y+40,{font:`700 20px ${MONO}`,fill:C.text}); txt(conv,x+w-50,y+40,{font:`800 22px ${MONO}`,fill:bad?C.clay:C.green,align:'right'}); ctx.restore(); };
 
-  // 3 raising budget is not the fix
-  shot(2, [['budget'], ['real']], {}, (lt, d, t, w) => {
-    const k = eo(seg(lt, w[0] - 0.2, w[0] + 1.0));
-    K.win({ x: 60, y: 400, w: 600, h: 330, title: 'daily budget', a: eo(seg(lt, 0, 0.3)) }, () => {
-      txt('₹' + Math.round(lerp(500, 1500, k) / 10) * 10, 30, 90, { font: `800 76px ${SANS}`, fill: C.text, track: -2 });
-      rr(30, 150, 540, 14, 7); ctx.fillStyle = C.line; ctx.fill(); rr(30, 150, 540 * (0.25 + 0.5 * k), 14, 7); ctx.fillStyle = C.green; ctx.fill();
-      txt('Raising it will not fix this', 30, 220, { font: `500 20px ${SANS}`, fill: C.sub });
-    });
-    K.tag('NOT THE REAL REASON', 360, 800, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
-  }, [[0, 'tock', 0.4], [1, 'thud', 0.5]]);
-
-  // 4 creative is tired
-  shot(3, [['problem'], ['creative'], ['tired']], {}, (lt, d, t, w) => {
-    K.phone({ x: 190, y: 340, w: 340, h: 600, rot: 0.02, a: eo(seg(lt, 0, 0.3)) }, (g) => {
-      rr(20, 80, g.w - 40, 280, 16); ctx.fillStyle = C.greenDeep; ctx.fill();
-      txt('Your best ad', g.w / 2, 200, { font: `800 30px ${SANS}`, fill: C.text, align: 'center' });
-      txt('Day 21', g.w / 2, 240, { font: `500 18px ${MONO}`, fill: C.sub, align: 'center' });
-      rr(20, 390, g.w - 40, 12, 6); ctx.fillStyle = C.line; ctx.fill(); rr(20, 414, g.w * 0.5, 10, 5); ctx.fillStyle = C.line; ctx.fill();
-      txt('Zzz', g.w - 70, 120, { font: `800 44px ${SANS}`, fill: C.clay, alpha: eo(seg(lt, w[2], w[2] + 0.3)) });
-    });
-    K.tag('CREATIVE: TIRED', 360, 1000, { k: eob(seg(lt, w[2], w[2] + 0.3)), color: C.clay });
-  }, [[1, 'pop'], [2, 'thud', 0.5]]);
-
-  // 5 name
-  shot(4, [['called'], ['fatigue']], { zoom: 0.05 }, (lt, d, t, w) => {
-    K.statCallout(360, 600, 'FATIGUE', 'CREATIVE · META ADS TERM', { k: eob(seg(lt, w[1] - 0.2, w[1] + 0.4)), bigSize: 96 });
-    K.pill('META ADS TERM', 360, 400, { size: 18, k: eob(seg(lt, w[0], w[0] + 0.3)) });
-  }, [[0, 'pop'], [1, 'ding', 0.55]]);
-
-  // 6 frequency counter
-  shot(5, [['Frequency'], ['person'], ['times']], {}, (lt, d, t, w) => {
-    const k = eo(seg(lt, w[2] - 0.3, w[2] + 1.6)), n = 1 + Math.floor(k * 6.99);
-    K.statCallout(360, 560, n + '.0', 'FREQUENCY · TIMES SEEN', { k: eob(seg(lt, w[0], w[0] + 0.4)), bigSize: 130 });
-    for (let i = 0; i < 7; i++) { const kk = eob(seg(lt, w[1] + i * 0.18, w[1] + i * 0.18 + 0.3)); if (kk > 0) K.person(90 + i * 90, 820, 24, i < n ? (i > 3 ? C.clay : C.green) : C.line, kk); }
-  }, [[0, 'pop'], [2, 'tock', 0.4]]);
-
-  // 7 same ad again and again, ignored
-  shot(6, [['same'], ['again'], ['ignoring']], {}, (lt, d, t, w) => {
-    for (let i = 0; i < 4; i++) { const k = eob(seg(lt, w[1] + i * 0.3 - 0.2, w[1] + i * 0.3 + 0.2)); ctx.save(); ctx.globalAlpha *= clamp(k); adCard(60 + i * 152, 440 - (1 - clamp(k)) * 24, 130, 220, C.greenDeep, i * 0.22, 'SEEN x' + (i + 1)); ctx.restore(); }
-    K.tag('IGNORED', 360, 780, { k: eob(seg(lt, w[2], w[2] + 0.3)), color: C.clay });
-  }, [[1, 'pop', 0.4], [2, 'thud', 0.5]]);
-
-  // 8 delivery column
-  shot(7, [['Delivery'], ['Creative']], {}, (lt, d, t, w) => {
-    K.win({ x: 50, y: 400, w: 620, h: 380, title: 'ads manager', a: eo(seg(lt, 0, 0.3)) }, () => {
-      txt('AD', 28, 30, { font: `500 13px ${MONO}`, fill: C.sub, track: 2 }); txt('DELIVERY', 360, 30, { font: `500 13px ${MONO}`, fill: C.sub, track: 2 });
-      [['Reel · Offer', 'Active', 0], ['Reel · Offer v2', 'Creative Fatigue', 1], ['Image · Offer', 'Active', 0]].forEach(([n, s, bad], i) => {
-        const y = 50 + i * 86; rr(18, y, 584, 70, 14); ctx.fillStyle = bad && seg(lt, w[1], w[1] + 0.3) > 0 ? '#2A1712' : C.panel2; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
-        txt(n, 38, y + 41, { font: `700 20px ${SANS}`, fill: C.text });
-        if (!bad || seg(lt, w[1], w[1] + 0.3) > 0) txt(s.toUpperCase(), 360, y + 41, { font: `700 15px ${MONO}`, fill: bad ? C.clay : C.green, track: 1 });
-      });
-    });
-  }, [[0, 'pop'], [1, 'thud', 0.5]]);
-
-  // 9 ten hooks, grouped as one (lines 8-9)
-  shot(8, [['ten', 8], ['almost', 9], ['learns', 9]], {}, (lt, d, t, w) => {
-    const k = eio(seg(lt, w[1] + 0.2, w[1] + 1.2));
-    for (let i = 0; i < 10; i++) { const x0 = 60 + (i % 5) * 124, y0 = 400 + Math.floor(i / 5) * 190, kk = eob(seg(lt, w[0] + i * 0.1 - 0.1, w[0] + i * 0.1 + 0.25));
-      if (kk <= 0) continue; ctx.save(); ctx.globalAlpha *= clamp(kk) * (i ? 1 - 0.5 * k : 1); adCard(lerp(x0, 290, k), lerp(y0, 440, k), 108, 170, C.greenDeep, 0, 'HOOK ' + (i + 1)); ctx.restore(); }
-    K.tag('SEEN AS 1 CREATIVE', 360, 860, { k: eob(seg(lt, w[1] + 1.0, w[1] + 1.3)), color: C.clay });
-  }, [[0, 'pop', 0.4], [1, 'slide', 0.5, { dur: 0.9 }], [2, 'thud', 0.4]]);
-
-  // 10 Meta says: different creatives
-  shot(10, [['Meta'], ['different']], {}, (lt, d, t, w) => {
-    K.pill('META RECOMMENDS', 360, 380, { size: 18, k: eob(seg(lt, w[0], w[0] + 0.3)) });
-    [['PROBLEM', C.clay], ['PROOF', C.green], ['OFFER', C.gold]].forEach(([n, c], i) => { const k = eob(seg(lt, w[1] + i * 0.2, w[1] + i * 0.2 + 0.3)); if (k > 0) { ctx.save(); ctx.globalAlpha *= clamp(k); rr(70 + i * 200, 470, 180, 260, 18); ctx.fillStyle = C.panel; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.stroke(); rr(84 + i * 200, 484, 152, 120, 12); ctx.fillStyle = c; ctx.globalAlpha *= 0.35; ctx.fill(); ctx.globalAlpha = clamp(k); txt(n, 160 + i * 200, 670, { font: `700 18px ${MONO}`, fill: C.text, align: 'center', track: 2 }); ctx.restore(); } });
-  }, [[0, 'pop'], [1, 'pop', 0.5]]);
-
-  // 11 three fixes, then step 1 frequency (line 11)
-  shot(11, [['three'], ['First'], ['frequency']], { zoom: 0.03 }, (lt, d, t, w) => {
-    const ph = seg(lt, w[1] - 0.15, w[1] + 0.1);
-    ctx.save(); ctx.globalAlpha *= 1 - ph;
-    ['FREQUENCY', 'ANGLE', 'FORMAT'].forEach((lb, n) => K.stepTile(155 + n * 205, 640, n + 1, lb, { k: seg(lt, w[0] - 0.1 + n * 0.17, w[0] + 0.3 + n * 0.17) }));
+  // 0 HOOK: money burning, huge
+  shot(0, [['charging'], ['searches'], ['wanted']], { zoom: 0.06, glow: 0.9 }, (lt, d, t, w) => {
+    const k = eob(seg(lt, 0, 0.18));
+    const amt = Math.round(lerp(0, 4850, eo(seg(lt, 0.05, 2.2))) / 10) * 10;
+    ctx.save(); ctx.globalAlpha *= clamp(k);
+    txt('₹' + amt.toLocaleString('en-IN'), 360, 520, { font: `800 150px ${SANS}`, fill: C.clay, align: 'center', track: -4 });
+    txt('WASTED THIS MONTH', 360, 600, { font: `700 30px ${MONO}`, fill: C.text, align: 'center', track: 4 });
     ctx.restore();
-    if (ph > 0) { ctx.save(); ctx.globalAlpha *= ph;
-      K.stepPill(1, 3, 360, 302, 1);
-      K.win({ x: 60, y: 356, w: 600, h: 330, title: 'check every week' }, () => {
-        txt('Frequency', 30, 80, { font: `800 52px ${SANS}`, fill: C.text, track: -1 }); txt('Above 3? Swap the creative.', 30, 130, { font: `500 22px ${SANS}`, fill: C.sub });
-        K.toggleRow(22, 220, 556, 'Refresh creative', 'when frequency climbs', eo(seg(lt, w[2], w[2] + 0.3)));
-      }); ctx.restore(); }
-  }, [[0, 'pop'], [1, 'whoosh', 0.4], [2, 'switch', 0.5]]);
+    K.tag('EXAMPLE', 360, 690, { k: eob(seg(lt, 0.6, 0.9)), a: 0.7 });
+    K.win({ x: 110, y: 780, w: 500, h: 150, rot: -0.02, title: 'google · search', a: eo(seg(lt, w[1] - 0.3, w[1] + 0.2)) }, () => { rr(24, 50, 452, 56, 28); ctx.fillStyle = C.panel2; ctx.fill(); txt('free photo editor', 52, 86, { font: `600 24px ${SANS}`, fill: C.text }); });
+  }, [[0, 'thud', 0.7], [1, 'pop', 0.4]]);
 
-  // 12 step 2
-  shot(12, [['Second'], ['angle'], ['problem'], ['offer']], {}, (lt, d, t, w) => {
+  // 1 open search terms report
+  shot(1, [['search'], ['real'], ['typed'], ['ad']], {}, (lt, d, t, w) => {
+    K.win({ x: 50, y: 340, w: 620, h: 560, rot: 0.01, title: 'google ads · search terms', a: eo(seg(lt, 0, 0.3)) }, () => {
+      txt('SEARCH TERM', 24, 40, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 }); txt('CLICKS   COST   CONV', 596, 40, { font: `500 14px ${MONO}`, fill: C.sub, align: 'right' });
+      [['wedding photographer','12','₹480','3'],['wedding photo packages','9','₹390','2'],['photographer near me','7','₹300','2']].forEach((r, i) => row(14, 64 + i * 78, 592, r[0], r[1], r[2], r[3], eo(seg(lt, 0.3 + i * 0.15, 0.6 + i * 0.15)), false));
+      K.tag('WHAT PEOPLE TYPED', 310, 360, { k: eob(seg(lt, w[2], w[2] + 0.3)) });
+    });
+  }, [[1, 'pop'], [2, 'tock', 0.4], [3, 'ding', 0.4]]);
+
+  // 2 nothing like what you sell
+  shot(2, [['nothing'], ['sell']], {}, (lt, d, t, w) => {
+    K.win({ x: 50, y: 350, w: 620, h: 420, title: 'search term vs your business', a: eo(seg(lt, 0, 0.3)) }, () => {
+      rr(24, 30, 270, 150, 16); ctx.fillStyle = C.greenDeep; ctx.fill(); txt('YOU SELL', 159, 80, { font: `500 14px ${MONO}`, fill: C.sub, align: 'center', track: 2 }); txt('Weddings', 159, 128, { font: `800 30px ${SANS}`, fill: C.green, align: 'center' });
+      rr(326, 30, 270, 150, 16); ctx.fillStyle = '#2A1410'; ctx.fill(); txt('THEY SEARCHED', 461, 80, { font: `500 14px ${MONO}`, fill: C.sub, align: 'center', track: 2 }); txt('Free editor', 461, 128, { font: `800 30px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[0], w[0] + 0.3)) });
+      txt('≠', 310, 125, { font: `800 56px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[0] + 0.2, w[0] + 0.5)) });
+    });
+    K.tag('MISMATCH', 360, 840, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
+  }, [[0, 'thud', 0.5], [1, 'pop', 0.4]]);
+
+  // 3 example: wasted click
+  shot(3, [['searched'], ['still'], ['costs']], {}, (lt, d, t, w) => {
+    K.win({ x: 50, y: 380, w: 620, h: 340, title: 'search terms', a: eo(seg(lt, 0, 0.3)) }, () => {
+      row(14, 40, 592, 'free photo editor', '14', '₹560', '0', eo(seg(lt, 0.1, 0.4)), true);
+      row(14, 120, 592, 'photo editing course', '11', '₹430', '0', eo(seg(lt, w[0], w[0] + 0.3)), true);
+      txt('₹990', 310, 270, { font: `800 70px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[2], w[2] + 0.3)) });
+    });
+    K.tag('CLICK = MONEY GONE', 360, 800, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
+  }, [[0, 'pop'], [1, 'tock', 0.4], [2, 'thud', 0.6]]);
+
+  // 4 three steps
+  shot(4, [['Three'], ['stop']], { zoom: 0.05 }, (lt, d, t, w) => {
+    K.statCallout(360, 560, '3 STEPS', 'TO STOP THE LEAK', { k: eob(seg(lt, 0, 0.35)), bigSize: 120 });
+  }, [[0, 'ding', 0.6]]);
+
+  // 5 step 1
+  shot(5, [['Step'], ['Insights'], ['Search']], {}, (lt, d, t, w) => {
+    K.stepPill(1, 3, 360, 302, eob(seg(lt, 0.05, 0.35)));
+    K.win({ x: 50, y: 400, w: 620, h: 420, title: 'google ads', a: eo(seg(lt, 0, 0.3)) }, () => {
+      ['Campaigns', 'Insights and reports', 'Search terms'].forEach((n, i) => { const k = eo(seg(lt, w[Math.min(i, 2)] - 0.2 + (i === 0 ? -0.1 : 0), w[Math.min(i, 2)] + 0.25)); ctx.save(); ctx.globalAlpha *= 0.25 + 0.75 * k; const hot = i === 2 && k > 0.6; rr(24, 30 + i * 110, 572, 86, 16); ctx.fillStyle = hot ? C.greenDeep : C.panel2; ctx.fill(); ctx.strokeStyle = hot ? C.green : C.line; ctx.lineWidth = 2; ctx.stroke(); txt(n, 52, 85 + i * 110, { font: `700 28px ${SANS}`, fill: hot ? C.green : C.text }); ctx.restore(); });
+    });
+  }, [[1, 'tock', 0.4], [2, 'ding', 0.5]]);
+
+  // 6 step 2
+  shot(6, [['Sort'], ['conversions'], ['clicks']], {}, (lt, d, t, w) => {
     K.stepPill(2, 3, 360, 302, eob(seg(lt, 0.05, 0.35)));
-    [['PROBLEM', C.clay, w[2]], ['PROOF', C.green, w[2] + 0.5], ['OFFER', C.gold, w[3]]].forEach(([n, c, wt], i) => { const k = eob(seg(lt, wt - 0.1, wt + 0.3)); if (k > 0) { ctx.save(); ctx.globalAlpha *= clamp(k); rr(60 + i * 205, 400, 190, 280, 18); ctx.fillStyle = C.panel; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.stroke(); txt('ANGLE ' + (i + 1), 155 + i * 205, 450, { font: `500 14px ${MONO}`, fill: C.sub, align: 'center', track: 2 }); txt(n, 155 + i * 205, 560, { font: `800 26px ${SANS}`, fill: c, align: 'center' }); ctx.restore(); } });
-    K.tag('NEW ANGLE EVERY WEEK', 360, 780, { k: eob(seg(lt, w[1], w[1] + 0.3)) });
-  }, [[1, 'pop'], [2, 'pop', 0.45], [3, 'ding', 0.5]]);
+    K.win({ x: 50, y: 380, w: 620, h: 460, title: 'sorted by cost', a: eo(seg(lt, 0, 0.3)) }, () => {
+      [['free photo editor','14','₹560','0',1],['photo editing course','11','₹430','0',1],['wedding photographer','12','₹480','3',0],['photo packages','9','₹390','2',0]].forEach((r, i) => row(14, 30 + i * 80, 592, r[0], r[1], r[2], r[3], eo(seg(lt, 0.2 + i * 0.12, 0.5 + i * 0.12)), r[4] && lt > w[1] - 0.2));
+      K.tag('CLICKS, NO CONVERSIONS', 310, 400, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
+    });
+  }, [[0, 'tock', 0.4], [1, 'pop', 0.5], [2, 'ding', 0.4]]);
 
-  // 13 step 3
-  shot(13, [['Third'], ['video'], ['image'], ['carousel']], {}, (lt, d, t, w) => {
+  // 7 step 3
+  shot(7, [['Tick'], ['click'], ['negative']], {}, (lt, d, t, w) => {
     K.stepPill(3, 3, 360, 302, eob(seg(lt, 0.05, 0.35)));
-    [['VIDEO', w[1]], ['IMAGE', w[2]], ['CAROUSEL', w[3]]].forEach(([n, wt], i) => { const k = eob(seg(lt, wt - 0.1, wt + 0.3)); if (k > 0) { ctx.save(); ctx.globalAlpha *= clamp(k); rr(60 + i * 205, 400, 190, 250, 18); ctx.fillStyle = C.panel; ctx.fill(); ctx.strokeStyle = C.green; ctx.lineWidth = 2; ctx.stroke(); if (i === 0) { ctx.beginPath(); ctx.moveTo(135 + i * 205, 470); ctx.lineTo(135 + i * 205, 530); ctx.lineTo(185 + i * 205, 500); ctx.closePath(); ctx.fillStyle = C.green; ctx.fill(); } else { rr(110 + i * 205, 470, 90, 70, 10); ctx.fillStyle = C.green; ctx.globalAlpha *= 0.5; ctx.fill(); ctx.globalAlpha = clamp(k); } txt(n, 155 + i * 205, 600, { font: `700 18px ${MONO}`, fill: C.text, align: 'center', track: 2 }); ctx.restore(); } });
-  }, [[1, 'pop', 0.45], [2, 'pop', 0.45], [3, 'ding', 0.5]]);
+    K.win({ x: 50, y: 400, w: 620, h: 360, title: 'add as negative keyword', a: eo(seg(lt, 0, 0.3)) }, () => {
+      [0, 1].forEach((i) => { const k = eo(seg(lt, w[0] + i * 0.2, w[0] + 0.3 + i * 0.2)); rr(24, 30 + i * 80, 572, 64, 12); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke(); rr(40, 46 + i * 80, 32, 32, 8); ctx.fillStyle = k > 0.5 ? C.green : C.line; ctx.fill(); txt(i ? 'photo editing course' : 'free photo editor', 94, 74 + i * 80, { font: `700 24px ${SANS}`, fill: C.text }); });
+      const kb = eob(seg(lt, w[2] - 0.2, w[2] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(kb); rr(24, 210, 572, 80, 40); ctx.fillStyle = C.green; ctx.fill(); txt('Add as negative keyword', 310, 262, { font: `800 28px ${SANS}`, fill: '#04130A', align: 'center' }); ctx.restore();
+    });
+  }, [[0, 'pop', 0.4], [1, 'tock', 0.4], [2, 'ding', 0.6]]);
 
-  // 14 recap
-  shot(14, [['fewer'], ['different']], {}, (lt, d, t, w) => {
-    K.win({ x: 50, y: 420, w: 300, h: 300, rot: -0.02, title: 'fewer ads', a: eo(seg(lt, w[0] - 0.2, w[0] + 0.2)) }, () => { [0, 1, 2].forEach((i) => adCard(30 + i * 8, 30 + i * 8, 130, 190, C.faint)); K.tag('SAME', 150, 240, { color: C.clay }); });
-    K.win({ x: 370, y: 420, w: 300, h: 300, rot: 0.02, title: 'different ads', edge: C.green, a: eo(seg(lt, w[1] - 0.2, w[1] + 0.2)) }, () => { [C.green, C.clay, C.gold].forEach((c, i) => adCard(24 + i * 88, 40, 80, 170, c)); K.tag('WINS', 150, 240, { }); });
-  }, [[0, 'tock', 0.4], [1, 'ding', 0.6]]);
+  // 8 default exact match
+  shot(8, [['default'], ['exact']], {}, (lt, d, t, w) => {
+    K.pill('DEFAULT', 360, 420, { size: 20, k: eob(seg(lt, w[0] - 0.1, w[0] + 0.3)) });
+    K.statCallout(360, 640, '[exact]', 'NEGATIVE MATCH TYPE', { k: eob(seg(lt, w[1] - 0.2, w[1] + 0.4)), bigSize: 100 });
+  }, [[0, 'pop', 0.4], [1, 'ding', 0.55]]);
 
-  // 15 question
-  shot(15, [['old'], ['Comment']], { fadeOut: 0, glow: 0.8 }, (lt, d, t, w) => {
-    K.statCallout(360, 560, '? DAYS', 'AGE OF YOUR OLDEST ACTIVE AD', { k: eob(seg(lt, w[0], w[0] + 0.4)), bigSize: 110 });
+  // 9 every week
+  shot(9, [['every'], ['budget'], ['want']], {}, (lt, d, t, w) => {
+    const days = ['M','T','W','T','F','S','S'];
+    K.win({ x: 50, y: 400, w: 620, h: 300, title: 'weekly habit', a: eo(seg(lt, 0, 0.3)) }, () => {
+      days.forEach((dd, i) => { const on = i === 0, k = eo(seg(lt, 0.2 + i * 0.07, 0.5 + i * 0.07)); ctx.save(); ctx.globalAlpha *= k; rr(24 + i * 80, 40, 66, 100, 14); ctx.fillStyle = on ? C.green : C.panel2; ctx.fill(); txt(dd, 57 + i * 80, 105, { font: `800 34px ${SANS}`, fill: on ? '#04130A' : C.sub, align: 'center' }); ctx.restore(); });
+      const m = eo(seg(lt, w[1], w[1] + 0.8)); rr(24, 190, 572, 18, 9); ctx.fillStyle = C.line; ctx.fill(); rr(24, 190, 572 * (0.3 + 0.65 * m), 18, 9); ctx.fillStyle = C.green; ctx.fill();
+    });
+    K.tag('BUDGET → BUYERS', 360, 780, { k: eob(seg(lt, w[2], w[2] + 0.3)) });
+  }, [[0, 'tock', 0.4], [1, 'pop', 0.4], [2, 'ding', 0.5]]);
+
+  // 10 warning
+  shot(10, [['more'], ['keywords']], {}, (lt, d, t, w) => {
+    K.statCallout(360, 560, '10%+', 'OF TERMS NEED BLOCKING', { k: eob(seg(lt, w[0] - 0.2, w[0] + 0.4)), bigSize: 130 });
+    K.tag('FIX KEYWORDS FIRST', 360, 800, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
+  }, [[0, 'thud', 0.5], [1, 'pop', 0.4]]);
+
+  // 11 question
+  shot(11, [['wasted'], ['Comment']], { fadeOut: 0, glow: 0.8 }, (lt, d, t, w) => {
+    K.statCallout(360, 560, '₹ ? WASTED', 'WHICH SEARCH DRAINED YOU?', { k: eob(seg(lt, w[0], w[0] + 0.4)), bigSize: 100 });
     K.followBtn(360, 820, 'Follow', eob(seg(lt, w[1], w[1] + 0.3)));
   }, [[0, 'pop'], [1, 'ding', 0.55]]);
 

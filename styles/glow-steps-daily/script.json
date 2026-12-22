@@ -1,80 +1,65 @@
 {
- "title": "Why Your Meta Ad Leads Suddenly Drop #shorts",
+ "title": "Google Is Charging You For Searches You Never Wanted #shorts",
  "handle": "@i.mrsagar",
  "voice": "am_michael",
- "speed": 1.08,
- "lead": 0.3,
- "outro": 1.0,
- "gap": 0.22,
+ "speed": 1.12,
+ "lead": 0.08,
+ "outro": 0.8,
+ "gap": 0.12,
  "music": "bed",
  "sources": [
-  "Jon Loomer, 'Creative Fatigue in Meta Ads' and 'Meta Andromeda creative diversification': fatigue = audience has seen the ad too often; Meta's official recommendation is creative diversification",
-  "Clutch, Segwise and DMEXCO coverage of Meta's Andromeda update: near-identical ads can be treated as one creative entity"
+  "Google Ads Help, 'Get negative keyword ideas using the search terms report' (support.google.com/google-ads/answer/7102466): the report shows actual terms that triggered your ad; negatives added from it default to exact match",
+  "Google Ads Help, 'About the search terms report' (support.google.com/google-ads/answer/13738234)",
+  "Search Engine Land, 'Google Ads search terms report: 5 tips for better results': needing to add 10% or more of terms as negatives is a red flag"
  ],
  "lines": [
   {
-   "text": "Yesterday your leads were coming in. Today your Meta ad suddenly went cold?",
-   "caps": "*Yesterday your leads | were coming *in. | Today your *Meta ad | suddenly went *cold?"
+   "text": "Google is charging you for searches you never wanted.",
+   "caps": "*Google is charging | you for *searches | you never *wanted."
   },
   {
-   "text": "Same budget, same audience, but leads dropped.",
-   "caps": "Same *budget, | same *audience, | but leads *dropped."
+   "text": "Open your search terms report. It shows the real words people typed before clicking your ad.",
+   "caps": "*Open your search | *terms report. It shows | the *real words | people *typed before | clicking your *ad."
   },
   {
-   "text": "And you think, raise the budget. But the real reason is something else.",
-   "caps": "And you *think, | raise the *budget. | But the *real reason | is something *else."
+   "text": "Sometimes those words are nothing like what you sell.",
+   "caps": "*Sometimes those words | are *nothing like | what you *sell."
   },
   {
-   "text": "The ad isn't the problem. Your creative is tired.",
-   "caps": "The ad *isn't | the *problem. | Your *creative | is *tired."
+   "text": "Say you sell wedding photography. Someone searched free photo editor. That click still costs you.",
+   "caps": "Say you *sell wedding | photography. Someone *searched | free photo *editor. | That *click still | costs you."
   },
   {
-   "text": "This is called creative fatigue.",
-   "caps": "This is *called | creative *fatigue."
+   "text": "Three steps to stop it.",
+   "caps": "*Three steps | to *stop it."
   },
   {
-   "text": "Frequency means how many times one person has seen your ad.",
-   "caps": "*Frequency means | how many *times | one *person | has seen your *ad."
+   "text": "Step one. In Google Ads, open Insights and reports, then Search terms.",
+   "caps": "*Step one. | In Google *Ads, | open *Insights and reports, | then *Search terms."
   },
   {
-   "text": "When the same people see the same ad again and again, they start ignoring it.",
-   "caps": "When the *same people | see the same *ad | again and *again, | they start *ignoring it."
+   "text": "Step two. Sort by cost, and find terms with clicks but no conversions.",
+   "caps": "*Step two. | Sort by *cost, | and find *terms | with *clicks but | no *conversions."
   },
   {
-   "text": "In Ads Manager's Delivery column, you may even see a Creative Fatigue message.",
-   "caps": "In Ads *Manager's | *Delivery column, | you may *even see | a Creative *Fatigue message."
+   "text": "Step three. Tick them, then click Add as negative keyword.",
+   "caps": "*Step three. | *Tick them, | then *click | Add as *negative keyword."
   },
   {
-   "text": "And what do people do? Make ten hooks from one video.",
-   "caps": "And what do *people do? | Make *ten hooks | from one *video."
+   "text": "By default, Google adds them as exact match negatives.",
+   "caps": "By *default, | Google *adds them | as *exact match negatives."
   },
   {
-   "text": "Meta may see those as almost the same ad, so it learns nothing new.",
-   "caps": "*Meta may see those | as *almost the same ad, | so it *learns | nothing new."
+   "text": "Do this every week, and your budget goes to people who want you.",
+   "caps": "Do this *every week, | and your *budget | goes to *people | who *want you."
   },
   {
-   "text": "Meta itself says: use different creatives.",
-   "caps": "*Meta itself says: | use *different creatives."
+   "text": "But if more than ten percent of terms need blocking, fix your keywords first.",
+   "caps": "But if *more than | ten *percent of terms | need *blocking, | fix your *keywords first."
   },
   {
-   "text": "So do three things. First, check your frequency.",
-   "caps": "So do *three things. | *First, check | your *frequency."
-  },
-  {
-   "text": "Second, test a new angle every week: problem, proof, or offer.",
-   "caps": "*Second, test a | new *angle every week: | *problem, proof, | or *offer."
-  },
-  {
-   "text": "Third, change the format: video, image, or carousel.",
-   "caps": "*Third, change the | *format: video, | image, or *carousel."
-  },
-  {
-   "text": "Remember, don't make fewer ads. Make different ads.",
-   "caps": "*Remember, don't make | *fewer ads. | Make *different ads."
-  },
-  {
-   "text": "How old are your ads? Comment below.",
-   "caps": "How *old are your ads? | *Comment below."
+   "text": "Which wasted search have you found? Comment below.",
+   "caps": "*Which wasted search | have you *found? | *Comment below."
   }
  ]
 }
