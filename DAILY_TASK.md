@@ -132,3 +132,5 @@ Goal: stayed-to-watch >= 80%, swiped-away <= 10-20%. Hook goes FIRST (frame 0, l
 
 ## HUMOR + STORY RULE (user, 22 Dec 2026)
 Every reel explains through a tiny story with a recurring everyday character NAME (text only, e.g. Ramesh the photographer) and 1-2 light jokes (setup, pause via line "gap" 0.4+, punchline). Vary pace: fast hook, a slow beat on the joke, fast steps. Keep Glow Steps colors unchanged. Photos: only if the user approves ElevenLabs image credits.
+
+## HOOKS (user, 22 Dec 2026): follow HOOK_BANK.md. Hook must be a curiosity gap, not a statement. Language stays ENGLISH. Do not copy the user's spoken words literally, think of own strong hooks.

@@ -1,4 +1,4 @@
-// DAY 2: Google Ads search terms report / negative keywords. Glow Steps look: dark emerald stage, floating cards, one green word.
+// DAY 3: click-to-lead leaks. Glow Steps look: dark emerald stage, floating cards, one green word.
 import { ctx, C, W, H, SANS, MONO, clamp, lerp, seg, eo, eio, eob, txt, rr, circle, L, Le, Wd, T } from './core/lib.js';
 import * as K from './core/kit.js';
 
@@ -27,101 +27,101 @@ export function buildShots() {
   const row=(x,y,w,term,clicks,cost,conv,k,bad)=>{ if(k<=0) return; ctx.save(); ctx.globalAlpha*=clamp(k); rr(x,y,w,64,12); ctx.fillStyle=C.panel2; ctx.fill(); ctx.strokeStyle=bad?C.clay:C.line; ctx.lineWidth=bad?2:1.2; ctx.stroke();
     txt(term,x+18,y+40,{font:`700 22px ${SANS}`,fill:bad?C.clay:C.text}); txt(clicks,x+w-250,y+40,{font:`500 18px ${MONO}`,fill:C.sub}); txt(cost,x+w-165,y+40,{font:`700 20px ${MONO}`,fill:C.text}); txt(conv,x+w-50,y+40,{font:`800 22px ${MONO}`,fill:bad?C.clay:C.green,align:'right'}); ctx.restore(); };
 
-  // 0 HOOK: money burning, huge
-  shot(0, [['charging'], ['searches'], ['wanted']], { zoom: 0.06, glow: 0.9 }, (lt, d, t, w) => {
-    const k = eob(seg(lt, 0, 0.18));
-    const amt = Math.round(lerp(0, 4850, eo(seg(lt, 0.05, 2.2))) / 10) * 10;
-    ctx.save(); ctx.globalAlpha *= clamp(k);
-    txt('₹' + amt.toLocaleString('en-IN'), 360, 520, { font: `800 150px ${SANS}`, fill: C.clay, align: 'center', track: -4 });
-    txt('WASTED THIS MONTH', 360, 600, { font: `700 30px ${MONO}`, fill: C.text, align: 'center', track: 4 });
-    ctx.restore();
-    K.tag('EXAMPLE', 360, 690, { k: eob(seg(lt, 0.6, 0.9)), a: 0.7 });
-    K.win({ x: 110, y: 780, w: 500, h: 150, rot: -0.02, title: 'google · search', a: eo(seg(lt, w[1] - 0.3, w[1] + 0.2)) }, () => { rr(24, 50, 452, 56, 28); ctx.fillStyle = C.panel2; ctx.fill(); txt('free photo editor', 52, 86, { font: `600 24px ${SANS}`, fill: C.text }); });
-  }, [[0, 'thud', 0.7], [1, 'pop', 0.4]]);
 
-  // 1 meet Ramesh
-  shot(1, [['Ramesh'], ['wedding'], ['Ads']], {}, (lt, d, t, w) => {
-    K.win({ x: 60, y: 380, w: 600, h: 420, rot: 0.015, title: 'ramesh photography', a: eo(seg(lt, 0, 0.3)) }, () => {
-      const k = eob(seg(lt, w[0] - 0.1, w[0] + 0.3));
-      ctx.save(); ctx.globalAlpha *= clamp(k); circle(110, 110, 56); ctx.fillStyle = C.greenDeep; ctx.fill(); ctx.strokeStyle = C.green; ctx.lineWidth = 3; ctx.stroke();
-      rr(80, 92, 60, 40, 8); ctx.fillStyle = C.green; ctx.fill(); circle(110, 112, 12); ctx.fillStyle = '#04130A'; ctx.fill();
-      txt('RAMESH', 200, 100, { font: `800 44px ${SANS}`, fill: C.text, track: -1 }); txt('wedding photographer', 200, 140, { font: `500 22px ${SANS}`, fill: C.sub }); ctx.restore();
-      const k2 = eo(seg(lt, w[2] - 0.1, w[2] + 0.3)); ctx.save(); ctx.globalAlpha *= k2; rr(24, 230, 552, 130, 16); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke(); txt('GOOGLE ADS BUDGET', 44, 272, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 }); txt('₹5,000 / month', 44, 330, { font: `800 44px ${SANS}`, fill: C.green }); ctx.restore();
+  const big=(t,x,y,c,size,a=1,al='center')=>txt(t,x,y,{font:`800 ${size}px ${SANS}`,fill:c,align:al,track:-4,alpha:a});
+  // 0 HOOK
+  shot(0, [['Fourteen'], ['Zero'], ['possible']], { zoom: 0.06, glow: 0.9 }, (lt, d, t, w) => {
+    const a = eob(seg(lt, 0, 0.18)), b = eob(seg(lt, w[1] - 0.1, w[1] + 0.25)), c = eob(seg(lt, w[2] - 0.1, w[2] + 0.3));
+    ctx.save(); ctx.globalAlpha *= clamp(a); big('14', 360, 470, C.green, 200); txt('LEADS', 360, 560, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= clamp(b); big('0', 360, 770, C.clay, 200); txt('CUSTOMERS', 360, 860, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
+    K.tag('HOW?!', 360, 960, { k: c, color: C.clay });
+  }, [[0, 'thud', 0.7], [1, 'thud', 0.7], [2, 'pop', 0.5]]);
+
+  // 1 ad is fine
+  shot(1, [['Ramesh'], ['broken'], ['not']], {}, (lt, d, t, w) => {
+    K.win({ x: 60, y: 400, w: 600, h: 380, title: 'ramesh · ad report', a: eo(seg(lt, 0, 0.3)) }, () => {
+      txt('AD PERFORMANCE', 28, 40, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 });
+      [['CTR', '2.1%'], ['LEADS', '14'], ['CPL', '₹120']].forEach((r, i) => { const k = eo(seg(lt, 0.2 + i * 0.15, 0.5 + i * 0.15)); ctx.save(); ctx.globalAlpha *= k; rr(24 + i * 190, 70, 176, 120, 16); ctx.fillStyle = C.panel2; ctx.fill(); txt(r[0], 112 + i * 190, 110, { font: `500 14px ${MONO}`, fill: C.sub, align: 'center' }); txt(r[1], 112 + i * 190, 165, { font: `800 44px ${SANS}`, fill: C.green, align: 'center' }); ctx.restore(); });
+      const k = eob(seg(lt, w[2] - 0.1, w[2] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(k); txt('✓ AD IS FINE', 300, 300, { font: `800 52px ${SANS}`, fill: C.green, align: 'center' }); ctx.restore();
     });
-  }, [[0, 'pop', 0.5], [1, 'tock', 0.4], [2, 'ding', 0.4]]);
+  }, [[0, 'pop', 0.5], [1, 'thud', 0.5], [2, 'ding', 0.6]]);
 
-  // 2 joke: congratulations, a click
-  shot(2, [['searched'], ['congratulations'], ['who']], {}, (lt, d, t, w) => {
-    K.win({ x: 90, y: 350, w: 540, h: 150, rot: -0.02, title: 'google · search', a: eo(seg(lt, 0, 0.25)) }, () => { rr(24, 50, 492, 56, 28); ctx.fillStyle = C.panel2; ctx.fill(); txt('free photo editor', 52, 86, { font: `600 24px ${SANS}`, fill: C.text }); });
-    const k = eob(seg(lt, w[1] - 0.1, w[1] + 0.35));
-    if (k > 0) { ctx.save(); ctx.globalAlpha *= clamp(k); ctx.translate(360, 640); ctx.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); rr(-250, -80, 500, 160, 24); ctx.fillStyle = C.greenDeep; ctx.fill(); ctx.strokeStyle = C.green; ctx.lineWidth = 3; ctx.stroke(); txt('🎉 CONGRATS!', 0, -10, { font: `800 44px ${SANS}`, fill: C.green, align: 'center' }); txt('1 click · ₹40', 0, 45, { font: `600 26px ${MONO}`, fill: C.text, align: 'center' }); ctx.restore(); }
-    txt('FROM WHO?!', 360, 880, { font: `800 72px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[2], w[2] + 0.25)) });
-  }, [[0, 'type', 0.4], [1, 'ding', 0.6], [2, 'thud', 0.7]]);
+  // 2 leak after click
+  shot(2, [['leak'], ['three']], { zoom: 0.05 }, (lt, d, t, w) => {
+    K.statCallout(360, 560, '3 LEAKS', 'AFTER THE CLICK', { k: eob(seg(lt, w[0] - 0.2, w[0] + 0.4)), bigSize: 120 });
+  }, [[0, 'whoosh', 0.5], [1, 'ding', 0.6]]);
 
-  // 3 fourteen clicks zero customers
-  shot(3, [['Fourteen'], ['Zero'], ['vibes']], { zoom: 0.05 }, (lt, d, t, w) => {
-    const a = eob(seg(lt, w[0] - 0.1, w[0] + 0.3)), b = eob(seg(lt, w[1] - 0.1, w[1] + 0.3));
-    ctx.save(); ctx.globalAlpha *= clamp(a); txt('14', 360, 520, { font: `800 190px ${SANS}`, fill: C.green, align: 'center', track: -6 }); txt('CLICKS', 360, 580, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
-    ctx.save(); ctx.globalAlpha *= clamp(b); txt('0', 360, 820, { font: `800 190px ${SANS}`, fill: C.clay, align: 'center', track: -6 }); txt('CUSTOMERS', 360, 880, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
-    K.tag('ONLY VIBES', 360, 960, { k: eob(seg(lt, w[2], w[2] + 0.3)), color: C.clay });
-  }, [[0, 'pop', 0.5], [1, 'thud', 0.7], [2, 'tock', 0.5]]);
-
-  // 4 three steps
-  shot(4, [['Three'], ['stop']], { zoom: 0.05 }, (lt, d, t, w) => {
-    K.statCallout(360, 560, '3 STEPS', 'TO STOP THE LEAK', { k: eob(seg(lt, 0, 0.35)), bigSize: 120 });
-  }, [[0, 'ding', 0.6]]);
-
-  // 5 step 1
-  shot(5, [['Step'], ['Insights'], ['Search']], {}, (lt, d, t, w) => {
-    K.stepPill(1, 3, 360, 302, eob(seg(lt, 0.05, 0.35)));
-    K.win({ x: 50, y: 400, w: 620, h: 420, title: 'google ads', a: eo(seg(lt, 0, 0.3)) }, () => {
-      ['Campaigns', 'Insights and reports', 'Search terms'].forEach((n, i) => { const k = eo(seg(lt, w[Math.min(i, 2)] - 0.2 + (i === 0 ? -0.1 : 0), w[Math.min(i, 2)] + 0.25)); ctx.save(); ctx.globalAlpha *= 0.25 + 0.75 * k; const hot = i === 2 && k > 0.6; rr(24, 30 + i * 110, 572, 86, 16); ctx.fillStyle = hot ? C.greenDeep : C.panel2; ctx.fill(); ctx.strokeStyle = hot ? C.green : C.line; ctx.lineWidth = 2; ctx.stroke(); txt(n, 52, 85 + i * 110, { font: `700 28px ${SANS}`, fill: hot ? C.green : C.text }); ctx.restore(); });
+  // 3 leak one: default form
+  shot(3, [['Leak'], ['default'], ['tap'], ['accident']], {}, (lt, d, t, w) => {
+    K.pill('LEAK 1', 360, 330, { size: 22, k: eob(seg(lt, 0.05, 0.3)), color: C.clay });
+    K.phone({ x: 190, y: 380, w: 340, h: 600, rot: 0.015, a: eo(seg(lt, 0, 0.3)) }, (g) => {
+      txt('MORE VOLUME', g.w / 2, 60, { font: `700 18px ${MONO}`, fill: C.gold, align: 'center', track: 2 });
+      ['Name', 'Phone', 'City'].forEach((n, i) => { rr(24, 100 + i * 80, g.w - 48, 60, 12); ctx.fillStyle = C.panel2; ctx.fill(); txt(n + ' ✓', 44, 138 + i * 80, { font: `600 20px ${SANS}`, fill: C.sub }); });
+      const k = eob(seg(lt, w[2] - 0.1, w[2] + 0.2)); rr(24, 360, g.w - 48, 70, 35); ctx.fillStyle = C.green; ctx.fill(); txt('SUBMIT', g.w / 2, 405, { font: `800 26px ${SANS}`, fill: '#04130A', align: 'center' });
+      ctx.save(); ctx.globalAlpha *= clamp(k); circle(g.w / 2 + 40, 420, 22 * clamp(k)); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill(); ctx.restore();
+      txt('1 TAP = LEAD', g.w / 2, 500, { font: `800 30px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[3] - 0.1, w[3] + 0.3)) });
     });
-  }, [[1, 'tock', 0.4], [2, 'ding', 0.5]]);
+  }, [[1, 'tock', 0.4], [2, 'pop', 0.5], [3, 'thud', 0.6]]);
 
-  // 6 step 2
-  shot(6, [['Sort'], ['conversions'], ['clicks']], {}, (lt, d, t, w) => {
-    K.stepPill(2, 3, 360, 302, eob(seg(lt, 0.05, 0.35)));
-    K.win({ x: 50, y: 380, w: 620, h: 460, title: 'sorted by cost', a: eo(seg(lt, 0, 0.3)) }, () => {
-      [['free photo editor','14','₹560','0',1],['photo editing course','11','₹430','0',1],['wedding photographer','12','₹480','3',0],['photo packages','9','₹390','2',0]].forEach((r, i) => row(14, 30 + i * 80, 592, r[0], r[1], r[2], r[3], eo(seg(lt, 0.2 + i * 0.12, 0.5 + i * 0.12)), r[4] && lt > w[1] - 0.2));
-      K.tag('CLICKS, NO CONVERSIONS', 310, 400, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
+  // 4 fix: higher intent
+  shot(4, [['Fix'], ['Higher'], ['review'], ['fewer']], {}, (lt, d, t, w) => {
+    K.pill('FIX 1', 360, 330, { size: 22, k: eob(seg(lt, 0.05, 0.3)) });
+    K.win({ x: 60, y: 400, w: 600, h: 420, title: 'form type', a: eo(seg(lt, 0, 0.3)) }, () => {
+      const sw = eo(seg(lt, w[1], w[1] + 0.4));
+      [['More volume', 0], ['Higher intent', 1]].forEach(([n, on], i) => { const hot = on ? sw : 1 - sw; rr(24, 30 + i * 110, 552, 92, 16); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = hot > 0.5 ? C.green : C.line; ctx.lineWidth = 2; ctx.stroke(); txt(n, 50, 90 + i * 110, { font: `700 30px ${SANS}`, fill: hot > 0.5 ? C.green : C.sub }); circle(530, 76 + i * 110, 14); ctx.fillStyle = hot > 0.5 ? C.green : C.line; ctx.fill(); });
+      const k = eob(seg(lt, w[2] - 0.1, w[2] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(k); rr(24, 260, 552, 90, 16); ctx.fillStyle = C.greenDeep; ctx.fill(); txt('+ REVIEW STEP', 300, 318, { font: `800 34px ${SANS}`, fill: C.green, align: 'center' }); ctx.restore();
     });
-  }, [[0, 'tock', 0.4], [1, 'pop', 0.5], [2, 'ding', 0.4]]);
+  }, [[1, 'switch', 0.5], [2, 'pop', 0.5], [3, 'ding', 0.5]]);
 
-  // 7 step 3
-  shot(7, [['Tick'], ['click'], ['negative']], {}, (lt, d, t, w) => {
-    K.stepPill(3, 3, 360, 302, eob(seg(lt, 0.05, 0.35)));
-    K.win({ x: 50, y: 400, w: 620, h: 360, title: 'add as negative keyword', a: eo(seg(lt, 0, 0.3)) }, () => {
-      [0, 1].forEach((i) => { const k = eo(seg(lt, w[0] + i * 0.2, w[0] + 0.3 + i * 0.2)); rr(24, 30 + i * 80, 572, 64, 12); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke(); rr(40, 46 + i * 80, 32, 32, 8); ctx.fillStyle = k > 0.5 ? C.green : C.line; ctx.fill(); txt(i ? 'photo editing course' : 'free photo editor', 94, 74 + i * 80, { font: `700 24px ${SANS}`, fill: C.text }); });
-      const kb = eob(seg(lt, w[2] - 0.2, w[2] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(kb); rr(24, 210, 572, 80, 40); ctx.fillStyle = C.green; ctx.fill(); txt('Add as negative keyword', 310, 262, { font: `800 28px ${SANS}`, fill: '#04130A', align: 'center' }); ctx.restore();
+  // 5 leak two: slow page
+  shot(5, [['Leak'], ['slow'], ['three'], ['thirty']], {}, (lt, d, t, w) => {
+    K.pill('LEAK 2', 360, 330, { size: 22, k: eob(seg(lt, 0.05, 0.3)), color: C.clay });
+    K.win({ x: 60, y: 400, w: 600, h: 400, title: 'ramesh-photos.in', a: eo(seg(lt, 0, 0.3)) }, () => {
+      const p = eo(seg(lt, w[1], w[3])); const secs = (1 + 2 * p).toFixed(1);
+      big(secs + 's', 300, 150, p > 0.5 ? C.clay : C.text, 110);
+      rr(40, 200, 520, 18, 9); ctx.fillStyle = C.line; ctx.fill(); rr(40, 200, 520 * p, 18, 9); ctx.fillStyle = p > 0.5 ? C.clay : C.green; ctx.fill();
+      const k = eob(seg(lt, w[3] - 0.1, w[3] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(k); txt('+32% BOUNCE', 300, 320, { font: `800 56px ${SANS}`, fill: C.clay, align: 'center' }); ctx.restore();
     });
-  }, [[0, 'pop', 0.4], [1, 'tock', 0.4], [2, 'ding', 0.6]]);
+  }, [[1, 'tock', 0.4], [3, 'thud', 0.7]]);
 
-  // 8 default exact match
-  shot(8, [['default'], ['exact']], {}, (lt, d, t, w) => {
-    K.pill('DEFAULT', 360, 420, { size: 20, k: eob(seg(lt, w[0] - 0.1, w[0] + 0.3)) });
-    K.statCallout(360, 640, '[exact]', 'NEGATIVE MATCH TYPE', { k: eob(seg(lt, w[1] - 0.2, w[1] + 0.4)), bigSize: 100 });
-  }, [[0, 'pop', 0.4], [1, 'ding', 0.55]]);
-
-  // 9 every week
-  shot(9, [['every'], ['budget'], ['want']], {}, (lt, d, t, w) => {
-    const days = ['M','T','W','T','F','S','S'];
-    K.win({ x: 50, y: 400, w: 620, h: 300, title: 'weekly habit', a: eo(seg(lt, 0, 0.3)) }, () => {
-      days.forEach((dd, i) => { const on = i === 0, k = eo(seg(lt, 0.2 + i * 0.07, 0.5 + i * 0.07)); ctx.save(); ctx.globalAlpha *= k; rr(24 + i * 80, 40, 66, 100, 14); ctx.fillStyle = on ? C.green : C.panel2; ctx.fill(); txt(dd, 57 + i * 80, 105, { font: `800 34px ${SANS}`, fill: on ? '#04130A' : C.sub, align: 'center' }); ctx.restore(); });
-      const m = eo(seg(lt, w[1], w[1] + 0.8)); rr(24, 190, 572, 18, 9); ctx.fillStyle = C.line; ctx.fill(); rr(24, 190, 572 * (0.3 + 0.65 * m), 18, 9); ctx.fillStyle = C.green; ctx.fill();
+  // 6 fix: light page
+  shot(6, [['Fix'], ['Compress'], ['light']], {}, (lt, d, t, w) => {
+    K.pill('FIX 2', 360, 330, { size: 22, k: eob(seg(lt, 0.05, 0.3)) });
+    K.win({ x: 60, y: 400, w: 600, h: 360, title: 'page weight', a: eo(seg(lt, 0, 0.3)) }, () => {
+      const p = eo(seg(lt, w[1], w[1] + 0.8)); txt('IMAGES', 28, 50, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 });
+      big(Math.round(lerp(8.4, 1.2, p) * 10) / 10 + ' MB', 300, 160, C.green, 100);
+      rr(40, 210, 520, 18, 9); ctx.fillStyle = C.line; ctx.fill(); rr(40, 210, 520 * lerp(0.95, 0.15, p), 18, 9); ctx.fillStyle = C.green; ctx.fill();
+      txt('EXAMPLE', 572, 50, { font: `500 12px ${MONO}`, fill: C.faint, align: 'right' });
     });
-    K.tag('BUDGET → BUYERS', 360, 780, { k: eob(seg(lt, w[2], w[2] + 0.3)) });
-  }, [[0, 'tock', 0.4], [1, 'pop', 0.4], [2, 'ding', 0.5]]);
+  }, [[1, 'swish', 0.4], [2, 'ding', 0.5]].map((c) => c[1] === 'swish' ? [c[0], 'whoosh', 0.4] : c));
 
-  // 10 warning
-  shot(10, [['careful'], ['keywords']], {}, (lt, d, t, w) => {
-    K.statCallout(360, 560, '10%+', 'OF TERMS NEED BLOCKING', { k: eob(seg(lt, w[0] - 0.2, w[0] + 0.4)), bigSize: 130 });
-    K.tag('FIX KEYWORDS FIRST', 360, 800, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
-  }, [[0, 'thud', 0.5], [1, 'pop', 0.4]]);
+  // 7 leak three: nobody called back
+  shot(7, [['Leak'], ['Nobody'], ['two'], ['hired']], {}, (lt, d, t, w) => {
+    K.pill('LEAK 3', 360, 330, { size: 22, k: eob(seg(lt, 0.05, 0.3)), color: C.clay });
+    K.win({ x: 60, y: 400, w: 600, h: 470, title: 'whatsapp', a: eo(seg(lt, 0, 0.3)) }, () => {
+      const k1 = eob(seg(lt, w[1] - 0.3, w[1] + 0.2)); ctx.save(); ctx.globalAlpha *= clamp(k1); rr(24, 30, 380, 70, 18); ctx.fillStyle = C.panel2; ctx.fill(); txt('Hi, wedding shoot rates?', 44, 74, { font: `600 22px ${SANS}`, fill: C.text }); ctx.restore();
+      const k2 = eo(seg(lt, w[2] - 0.2, w[2] + 0.4)); ctx.save(); ctx.globalAlpha *= k2; big('2 DAYS', 300, 220, C.clay, 90); txt('LATER...', 300, 260, { font: `700 24px ${MONO}`, fill: C.sub, align: 'center', track: 4 }); ctx.restore();
+      const k3 = eob(seg(lt, w[3] - 0.1, w[3] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(k3); rr(160, 310, 416, 80, 18); ctx.fillStyle = C.greenDeep; ctx.fill(); txt('Booked someone else 🙂', 180, 360, { font: `700 24px ${SANS}`, fill: C.green }); ctx.restore();
+    });
+  }, [[1, 'pop', 0.4], [2, 'tock', 0.5], [3, 'thud', 0.7]]);
 
-  // 11 question
-  shot(11, [['funny'], ['Comment']], { fadeOut: 0, glow: 0.8 }, (lt, d, t, w) => {
-    K.statCallout(360, 560, '₹ ? WASTED', 'WHICH SEARCH DRAINED YOU?', { k: eob(seg(lt, w[0], w[0] + 0.4)), bigSize: 100 });
+  // 8 fix: same day
+  shot(8, [['Fix'], ['same'], ['question']], {}, (lt, d, t, w) => {
+    K.pill('FIX 3', 360, 330, { size: 22, k: eob(seg(lt, 0.05, 0.3)) });
+    K.statCallout(360, 600, 'SAME DAY', 'REPLY + 1 QUESTION', { k: eob(seg(lt, w[1] - 0.2, w[1] + 0.4)), bigSize: 100 });
+    K.tag('BUDGET? DATE? CITY?', 360, 800, { k: eob(seg(lt, w[2], w[2] + 0.3)) });
+  }, [[1, 'ding', 0.5], [2, 'pop', 0.4]]);
+
+  // 9 not a win
+  shot(9, [['Fourteen'], ['win'], ['Customers']], { zoom: 0.05 }, (lt, d, t, w) => {
+    big('14 LEADS', 360, 520, C.sub, 100, eo(seg(lt, 0, 0.2))); 
+    const k = eob(seg(lt, w[1] - 0.1, w[1] + 0.3)); ctx.save(); ctx.globalAlpha *= clamp(k); txt('≠ WIN', 360, 660, { font: `800 100px ${SANS}`, fill: C.clay, align: 'center' }); ctx.restore();
+    K.tag('CUSTOMERS = WIN', 360, 800, { k: eob(seg(lt, w[2], w[2] + 0.3)) });
+  }, [[1, 'thud', 0.6], [2, 'ding', 0.6]]);
+
+  // 10 question
+  shot(10, [['leak'], ['Comment']], { fadeOut: 0, glow: 0.8 }, (lt, d, t, w) => {
+    K.statCallout(360, 560, '1  2  3 ?', 'WHICH LEAK IS YOURS?', { k: eob(seg(lt, w[0], w[0] + 0.4)), bigSize: 110 });
     K.followBtn(360, 820, 'Follow', eob(seg(lt, w[1], w[1] + 0.3)));
   }, [[0, 'pop'], [1, 'ding', 0.55]]);
 

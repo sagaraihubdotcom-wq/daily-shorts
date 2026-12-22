@@ -1,71 +1,70 @@
 {
- "title": "Google Is Charging You For Searches You Never Wanted #shorts",
+ "title": "14 Leads, Zero Customers: 3 Leaks After The Click #shorts",
  "handle": "@i.mrsagar",
  "voice": "am_michael",
  "speed": 1.14,
  "lead": 0.08,
  "outro": 0.8,
- "gap": 0.12,
+ "gap": 0.2,
  "music": "bed",
  "sources": [
-  "Google Ads Help, 'Get negative keyword ideas using the search terms report' (support.google.com/google-ads/answer/7102466): the report shows actual terms that triggered your ad; negatives added from it default to exact match",
-  "Google Ads Help, 'About the search terms report' (support.google.com/google-ads/answer/13738234)",
-  "Search Engine Land, 'Google Ads search terms report: 5 tips for better results': needing to add 10% or more of terms as negatives is a red flag"
+  "Think with Google / Google-SOASTA 2017: bounce probability rises 32% as load time goes from 1 s to 3 s (thinkwithgoogle.com/data/page-load-time-statistics)",
+  "Meta instant forms: Higher intent adds a review step; fewer leads, better quality (LeadsBridge, WordStream, Flighted guides)"
  ],
  "lines": [
   {
-   "text": "Google is charging you for searches you never wanted.",
-   "caps": "*Google is charging | you for *searches | you never *wanted.",
-   "gap": 0.25
-  },
-  {
-   "text": "Meet Ramesh. A wedding photographer running Google Ads.",
-   "caps": "Meet *Ramesh. | A *wedding photographer | running *Google Ads.",
-   "gap": 0.2
-  },
-  {
-   "text": "Someone searched free photo editor. Google said, congratulations, a click! Ramesh said, who is this?",
-   "caps": "Someone *searched | free photo *editor. | Google said, *congratulations, | a click! Ramesh said, | *who is this?",
-   "gap": 0.45
-  },
-  {
-   "text": "Fourteen clicks. Zero customers. Only vibes.",
-   "caps": "*Fourteen clicks. | *Zero customers. | Only *vibes.",
+   "text": "Fourteen leads came in. Zero became customers. How is that even possible?",
+   "caps": "*Fourteen leads came in. | *Zero became customers. | How is that *even possible?",
    "gap": 0.4
   },
   {
-   "text": "Three steps to stop it.",
-   "caps": "*Three steps | to *stop it."
-  },
-  {
-   "text": "Step one. In Google Ads, open Insights and reports, then Search terms.",
-   "caps": "*Step one. | In Google *Ads, | open *Insights and reports, | then *Search terms."
-  },
-  {
-   "text": "Step two. Sort by cost, and find terms with clicks but no conversions.",
-   "caps": "*Step two. | Sort by *cost, | and find *terms | with *clicks but | no *conversions."
-  },
-  {
-   "text": "Step three. Tick them, then click Add as negative keyword.",
-   "caps": "*Step three. | *Tick them, | then *click | Add as *negative keyword."
-  },
-  {
-   "text": "By default, Google adds them as exact match negatives.",
-   "caps": "By *default, | Google *adds them | as *exact match negatives."
-  },
-  {
-   "text": "Do this every week, and your budget goes to people who want a photographer.",
-   "caps": "Do this *every week, | and your *budget | goes to people | who *want a photographer.",
-   "gap": 0.25
-  },
-  {
-   "text": "But careful Ramesh. If more than ten percent of terms need blocking, fix your keywords first.",
-   "caps": "But *careful Ramesh. | If *more than | ten percent of terms | need blocking, | fix your *keywords first.",
+   "text": "Ramesh was sure his ad was broken. It was not.",
+   "caps": "*Ramesh was sure | his ad was *broken. | It was *not.",
    "gap": 0.3
   },
   {
-   "text": "Which funny search ate your budget? Comment below.",
-   "caps": "Which *funny search | ate your budget? | *Comment below.",
+   "text": "The leak was after the click. There are three leaks.",
+   "caps": "The leak was *after the click. | There are *three leaks.",
+   "gap": 0.3
+  },
+  {
+   "text": "Leak one. The default Meta form, one tap, and anyone submits, even by accident.",
+   "caps": "*Leak one. | The *default Meta form, | one *tap, | and anyone submits, | even by *accident.",
+   "gap": 0.3
+  },
+  {
+   "text": "Fix. Switch to Higher intent. It adds a review step, so fewer leads, but real ones.",
+   "caps": "*Fix. | Switch to *Higher intent. | It adds a *review step, | so *fewer leads, but real ones.",
+   "gap": 0.3
+  },
+  {
+   "text": "Leak two. A slow page. From one second to three, bounce rises thirty two percent.",
+   "caps": "*Leak two. | A *slow page. | From one second to *three, | bounce rises *thirty two percent.",
+   "gap": 0.3
+  },
+  {
+   "text": "Fix. Compress images, and keep the page light.",
+   "caps": "*Fix. | *Compress images, | and keep the page *light.",
+   "gap": 0.3
+  },
+  {
+   "text": "Leak three. Nobody called back. Ramesh replied after two days. The customer had already hired someone else.",
+   "caps": "*Leak three. | *Nobody called back. | Ramesh replied after *two days. | The customer had already *hired someone else.",
+   "gap": 0.5
+  },
+  {
+   "text": "Fix. Reply the same day, and ask one qualifying question.",
+   "caps": "*Fix. | Reply the *same day, | and ask one *qualifying question.",
+   "gap": 0.3
+  },
+  {
+   "text": "Fourteen leads is not a win. Customers are.",
+   "caps": "Fourteen leads is *not a win. | *Customers are.",
+   "gap": 0.3
+  },
+  {
+   "text": "Which leak is draining you? Comment one, two or three.",
+   "caps": "*Which leak | is draining you? | *Comment one, two or three.",
    "gap": 0.8
   }
  ]
