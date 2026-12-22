@@ -39,34 +39,32 @@ export function buildShots() {
     K.win({ x: 110, y: 780, w: 500, h: 150, rot: -0.02, title: 'google · search', a: eo(seg(lt, w[1] - 0.3, w[1] + 0.2)) }, () => { rr(24, 50, 452, 56, 28); ctx.fillStyle = C.panel2; ctx.fill(); txt('free photo editor', 52, 86, { font: `600 24px ${SANS}`, fill: C.text }); });
   }, [[0, 'thud', 0.7], [1, 'pop', 0.4]]);
 
-  // 1 open search terms report
-  shot(1, [['search'], ['real'], ['typed'], ['ad']], {}, (lt, d, t, w) => {
-    K.win({ x: 50, y: 340, w: 620, h: 560, rot: 0.01, title: 'google ads · search terms', a: eo(seg(lt, 0, 0.3)) }, () => {
-      txt('SEARCH TERM', 24, 40, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 }); txt('CLICKS   COST   CONV', 596, 40, { font: `500 14px ${MONO}`, fill: C.sub, align: 'right' });
-      [['wedding photographer','12','₹480','3'],['wedding photo packages','9','₹390','2'],['photographer near me','7','₹300','2']].forEach((r, i) => row(14, 64 + i * 78, 592, r[0], r[1], r[2], r[3], eo(seg(lt, 0.3 + i * 0.15, 0.6 + i * 0.15)), false));
-      K.tag('WHAT PEOPLE TYPED', 310, 360, { k: eob(seg(lt, w[2], w[2] + 0.3)) });
+  // 1 meet Ramesh
+  shot(1, [['Ramesh'], ['wedding'], ['Ads']], {}, (lt, d, t, w) => {
+    K.win({ x: 60, y: 380, w: 600, h: 420, rot: 0.015, title: 'ramesh photography', a: eo(seg(lt, 0, 0.3)) }, () => {
+      const k = eob(seg(lt, w[0] - 0.1, w[0] + 0.3));
+      ctx.save(); ctx.globalAlpha *= clamp(k); circle(110, 110, 56); ctx.fillStyle = C.greenDeep; ctx.fill(); ctx.strokeStyle = C.green; ctx.lineWidth = 3; ctx.stroke();
+      rr(80, 92, 60, 40, 8); ctx.fillStyle = C.green; ctx.fill(); circle(110, 112, 12); ctx.fillStyle = '#04130A'; ctx.fill();
+      txt('RAMESH', 200, 100, { font: `800 44px ${SANS}`, fill: C.text, track: -1 }); txt('wedding photographer', 200, 140, { font: `500 22px ${SANS}`, fill: C.sub }); ctx.restore();
+      const k2 = eo(seg(lt, w[2] - 0.1, w[2] + 0.3)); ctx.save(); ctx.globalAlpha *= k2; rr(24, 230, 552, 130, 16); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke(); txt('GOOGLE ADS BUDGET', 44, 272, { font: `500 14px ${MONO}`, fill: C.sub, track: 2 }); txt('₹5,000 / month', 44, 330, { font: `800 44px ${SANS}`, fill: C.green }); ctx.restore();
     });
-  }, [[1, 'pop'], [2, 'tock', 0.4], [3, 'ding', 0.4]]);
+  }, [[0, 'pop', 0.5], [1, 'tock', 0.4], [2, 'ding', 0.4]]);
 
-  // 2 nothing like what you sell
-  shot(2, [['nothing'], ['sell']], {}, (lt, d, t, w) => {
-    K.win({ x: 50, y: 350, w: 620, h: 420, title: 'search term vs your business', a: eo(seg(lt, 0, 0.3)) }, () => {
-      rr(24, 30, 270, 150, 16); ctx.fillStyle = C.greenDeep; ctx.fill(); txt('YOU SELL', 159, 80, { font: `500 14px ${MONO}`, fill: C.sub, align: 'center', track: 2 }); txt('Weddings', 159, 128, { font: `800 30px ${SANS}`, fill: C.green, align: 'center' });
-      rr(326, 30, 270, 150, 16); ctx.fillStyle = '#2A1410'; ctx.fill(); txt('THEY SEARCHED', 461, 80, { font: `500 14px ${MONO}`, fill: C.sub, align: 'center', track: 2 }); txt('Free editor', 461, 128, { font: `800 30px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[0], w[0] + 0.3)) });
-      txt('≠', 310, 125, { font: `800 56px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[0] + 0.2, w[0] + 0.5)) });
-    });
-    K.tag('MISMATCH', 360, 840, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
-  }, [[0, 'thud', 0.5], [1, 'pop', 0.4]]);
+  // 2 joke: congratulations, a click
+  shot(2, [['searched'], ['congratulations'], ['who']], {}, (lt, d, t, w) => {
+    K.win({ x: 90, y: 350, w: 540, h: 150, rot: -0.02, title: 'google · search', a: eo(seg(lt, 0, 0.25)) }, () => { rr(24, 50, 492, 56, 28); ctx.fillStyle = C.panel2; ctx.fill(); txt('free photo editor', 52, 86, { font: `600 24px ${SANS}`, fill: C.text }); });
+    const k = eob(seg(lt, w[1] - 0.1, w[1] + 0.35));
+    if (k > 0) { ctx.save(); ctx.globalAlpha *= clamp(k); ctx.translate(360, 640); ctx.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); rr(-250, -80, 500, 160, 24); ctx.fillStyle = C.greenDeep; ctx.fill(); ctx.strokeStyle = C.green; ctx.lineWidth = 3; ctx.stroke(); txt('🎉 CONGRATS!', 0, -10, { font: `800 44px ${SANS}`, fill: C.green, align: 'center' }); txt('1 click · ₹40', 0, 45, { font: `600 26px ${MONO}`, fill: C.text, align: 'center' }); ctx.restore(); }
+    txt('FROM WHO?!', 360, 880, { font: `800 72px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[2], w[2] + 0.25)) });
+  }, [[0, 'type', 0.4], [1, 'ding', 0.6], [2, 'thud', 0.7]]);
 
-  // 3 example: wasted click
-  shot(3, [['searched'], ['still'], ['costs']], {}, (lt, d, t, w) => {
-    K.win({ x: 50, y: 380, w: 620, h: 340, title: 'search terms', a: eo(seg(lt, 0, 0.3)) }, () => {
-      row(14, 40, 592, 'free photo editor', '14', '₹560', '0', eo(seg(lt, 0.1, 0.4)), true);
-      row(14, 120, 592, 'photo editing course', '11', '₹430', '0', eo(seg(lt, w[0], w[0] + 0.3)), true);
-      txt('₹990', 310, 270, { font: `800 70px ${SANS}`, fill: C.clay, align: 'center', alpha: eo(seg(lt, w[2], w[2] + 0.3)) });
-    });
-    K.tag('CLICK = MONEY GONE', 360, 800, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
-  }, [[0, 'pop'], [1, 'tock', 0.4], [2, 'thud', 0.6]]);
+  // 3 fourteen clicks zero customers
+  shot(3, [['Fourteen'], ['Zero'], ['vibes']], { zoom: 0.05 }, (lt, d, t, w) => {
+    const a = eob(seg(lt, w[0] - 0.1, w[0] + 0.3)), b = eob(seg(lt, w[1] - 0.1, w[1] + 0.3));
+    ctx.save(); ctx.globalAlpha *= clamp(a); txt('14', 360, 520, { font: `800 190px ${SANS}`, fill: C.green, align: 'center', track: -6 }); txt('CLICKS', 360, 580, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= clamp(b); txt('0', 360, 820, { font: `800 190px ${SANS}`, fill: C.clay, align: 'center', track: -6 }); txt('CUSTOMERS', 360, 880, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
+    K.tag('ONLY VIBES', 360, 960, { k: eob(seg(lt, w[2], w[2] + 0.3)), color: C.clay });
+  }, [[0, 'pop', 0.5], [1, 'thud', 0.7], [2, 'tock', 0.5]]);
 
   // 4 three steps
   shot(4, [['Three'], ['stop']], { zoom: 0.05 }, (lt, d, t, w) => {
@@ -116,13 +114,13 @@ export function buildShots() {
   }, [[0, 'tock', 0.4], [1, 'pop', 0.4], [2, 'ding', 0.5]]);
 
   // 10 warning
-  shot(10, [['more'], ['keywords']], {}, (lt, d, t, w) => {
+  shot(10, [['careful'], ['keywords']], {}, (lt, d, t, w) => {
     K.statCallout(360, 560, '10%+', 'OF TERMS NEED BLOCKING', { k: eob(seg(lt, w[0] - 0.2, w[0] + 0.4)), bigSize: 130 });
     K.tag('FIX KEYWORDS FIRST', 360, 800, { k: eob(seg(lt, w[1], w[1] + 0.3)), color: C.clay });
   }, [[0, 'thud', 0.5], [1, 'pop', 0.4]]);
 
   // 11 question
-  shot(11, [['wasted'], ['Comment']], { fadeOut: 0, glow: 0.8 }, (lt, d, t, w) => {
+  shot(11, [['funny'], ['Comment']], { fadeOut: 0, glow: 0.8 }, (lt, d, t, w) => {
     K.statCallout(360, 560, '₹ ? WASTED', 'WHICH SEARCH DRAINED YOU?', { k: eob(seg(lt, w[0], w[0] + 0.4)), bigSize: 100 });
     K.followBtn(360, 820, 'Follow', eob(seg(lt, w[1], w[1] + 0.3)));
   }, [[0, 'pop'], [1, 'ding', 0.55]]);

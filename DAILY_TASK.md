@@ -129,3 +129,6 @@ Reference build: styles/glow-steps-daily (Day 2 shots.js).
 
 ## RETENTION TARGET (user, 22 Dec 2026)
 Goal: stayed-to-watch >= 80%, swiped-away <= 10-20%. Hook goes FIRST (frame 0, line at <=0.15 s). Each day, if the previous reel's analytics are known, log stay% in _studio_log.md and tighten the hook/pacing further; never add intro, logo or warm-up before the hook.
+
+## HUMOR + STORY RULE (user, 22 Dec 2026)
+Every reel explains through a tiny story with a recurring everyday character NAME (text only, e.g. Ramesh the photographer) and 1-2 light jokes (setup, pause via line "gap" 0.4+, punchline). Vary pace: fast hook, a slow beat on the joke, fast steps. Keep Glow Steps colors unchanged. Photos: only if the user approves ElevenLabs image credits.

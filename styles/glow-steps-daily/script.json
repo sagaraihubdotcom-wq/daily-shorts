@@ -2,7 +2,7 @@
  "title": "Google Is Charging You For Searches You Never Wanted #shorts",
  "handle": "@i.mrsagar",
  "voice": "am_michael",
- "speed": 1.12,
+ "speed": 1.14,
  "lead": 0.08,
  "outro": 0.8,
  "gap": 0.12,
@@ -15,19 +15,23 @@
  "lines": [
   {
    "text": "Google is charging you for searches you never wanted.",
-   "caps": "*Google is charging | you for *searches | you never *wanted."
+   "caps": "*Google is charging | you for *searches | you never *wanted.",
+   "gap": 0.25
   },
   {
-   "text": "Open your search terms report. It shows the real words people typed before clicking your ad.",
-   "caps": "*Open your search | *terms report. It shows | the *real words | people *typed before | clicking your *ad."
+   "text": "Meet Ramesh. A wedding photographer running Google Ads.",
+   "caps": "Meet *Ramesh. | A *wedding photographer | running *Google Ads.",
+   "gap": 0.2
   },
   {
-   "text": "Sometimes those words are nothing like what you sell.",
-   "caps": "*Sometimes those words | are *nothing like | what you *sell."
+   "text": "Someone searched free photo editor. Google said, congratulations, a click! Ramesh said, who is this?",
+   "caps": "Someone *searched | free photo *editor. | Google said, *congratulations, | a click! Ramesh said, | *who is this?",
+   "gap": 0.45
   },
   {
-   "text": "Say you sell wedding photography. Someone searched free photo editor. That click still costs you.",
-   "caps": "Say you *sell wedding | photography. Someone *searched | free photo *editor. | That *click still | costs you."
+   "text": "Fourteen clicks. Zero customers. Only vibes.",
+   "caps": "*Fourteen clicks. | *Zero customers. | Only *vibes.",
+   "gap": 0.4
   },
   {
    "text": "Three steps to stop it.",
@@ -50,16 +54,19 @@
    "caps": "By *default, | Google *adds them | as *exact match negatives."
   },
   {
-   "text": "Do this every week, and your budget goes to people who want you.",
-   "caps": "Do this *every week, | and your *budget | goes to *people | who *want you."
+   "text": "Do this every week, and your budget goes to people who want a photographer.",
+   "caps": "Do this *every week, | and your *budget | goes to people | who *want a photographer.",
+   "gap": 0.25
   },
   {
-   "text": "But if more than ten percent of terms need blocking, fix your keywords first.",
-   "caps": "But if *more than | ten *percent of terms | need *blocking, | fix your *keywords first."
+   "text": "But careful Ramesh. If more than ten percent of terms need blocking, fix your keywords first.",
+   "caps": "But *careful Ramesh. | If *more than | ten percent of terms | need blocking, | fix your *keywords first.",
+   "gap": 0.3
   },
   {
-   "text": "Which wasted search have you found? Comment below.",
-   "caps": "*Which wasted search | have you *found? | *Comment below."
+   "text": "Which funny search ate your budget? Comment below.",
+   "caps": "Which *funny search | ate your budget? | *Comment below.",
+   "gap": 0.8
   }
  ]
 }
