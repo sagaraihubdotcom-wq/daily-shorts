@@ -29,13 +29,29 @@ export function buildShots() {
 
 
   const big=(t,x,y,c,size,a=1,al='center')=>txt(t,x,y,{font:`800 ${size}px ${SANS}`,fill:c,align:al,track:-4,alpha:a});
-  // 0 HOOK
-  shot(0, [['Fourteen'], ['Zero'], ['possible']], { zoom: 0.06, glow: 0.9 }, (lt, d, t, w) => {
-    const a = eob(seg(lt, 0, 0.18)), b = eob(seg(lt, w[1] - 0.1, w[1] + 0.25)), c = eob(seg(lt, w[2] - 0.1, w[2] + 0.3));
-    ctx.save(); ctx.globalAlpha *= clamp(a); big('14', 360, 470, C.green, 200); txt('LEADS', 360, 560, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
-    ctx.save(); ctx.globalAlpha *= clamp(b); big('0', 360, 770, C.clay, 200); txt('CUSTOMERS', 360, 860, { font: `700 30px ${MONO}`, fill: C.sub, align: 'center', track: 6 }); ctx.restore();
-    K.tag('HOW?!', 360, 960, { k: c, color: C.clay });
-  }, [[0, 'thud', 0.7], [1, 'thud', 0.7], [2, 'pop', 0.5]]);
+  // 0 EXTREME HOOK: 14 lead notifications rapid-fire, then every call fails, then 0 SALES slam
+  shot(0, [['Fourteen'], ['calls'], ['Zero'], ['Why']], { zoom: 0.07, glow: 0.9 }, (lt, d, t, w) => {
+    const names = ['Priya', 'Rahul', 'Amit', 'Sneha', 'Vikas', 'Neha', 'Karan', 'Pooja', 'Rohit', 'Anjali', 'Manoj', 'Ritu', 'Sahil', 'Divya'];
+    const fails = ['Wrong number', 'Not interested', 'Did not pick up', 'Busy, call later', 'Just asking price', 'Switched off', 'Who is this?'];
+    const zk = eo(seg(lt, w[2] - 0.05, w[2] + 0.2));
+    const shake = lt > w[2] && lt < w[2] + 0.5 ? (1 - (lt - w[2]) / 0.5) * 9 : 0;
+    ctx.save(); ctx.translate(Math.sin(lt * 90) * shake, Math.cos(lt * 77) * shake);
+    names.forEach((n, i) => {
+      const t0 = 0.08 + i * 0.1, k = eob(seg(lt, t0, t0 + 0.14)); if (k <= 0) return;
+      const failK = eo(seg(lt, w[1] + i * 0.05, w[1] + 0.15 + i * 0.05)), y = 150 + i * 60;
+      ctx.save(); ctx.globalAlpha *= clamp(k) * (1 - 0.72 * zk); ctx.translate(0, (1 - clamp(k)) * -30);
+      rr(50, y, 620, 52, 12); ctx.fillStyle = C.panel2; ctx.fill(); ctx.strokeStyle = failK > 0.5 ? C.clay : C.green; ctx.lineWidth = 2; ctx.stroke();
+      circle(80, y + 26, 9); ctx.fillStyle = failK > 0.5 ? C.clay : C.green; ctx.fill();
+      txt('NEW LEAD · ' + n, 104, y + 33, { font: `700 20px ${SANS}`, fill: C.text });
+      if (failK > 0) txt(fails[i % fails.length], 650, y + 33, { font: `700 18px ${MONO}`, fill: C.clay, align: 'right', alpha: clamp(failK) });
+      ctx.restore();
+    });
+    ctx.restore();
+    if (zk > 0) { ctx.save(); ctx.globalAlpha *= clamp(zk); ctx.fillStyle = 'rgba(232,80,50,' + (0.35 * (1 - clamp((lt - w[2]) / 0.4))) + ')'; ctx.fillRect(0, -90, 720, 1280); ctx.restore();
+      ctx.save(); ctx.globalAlpha *= clamp(zk); ctx.translate(360, 560); const sc = 1.6 - 0.6 * eob(seg(lt, w[2] - 0.05, w[2] + 0.3)); ctx.scale(sc, sc); big('0', 0, 70, C.clay, 330); txt('SALES', 0, 150, { font: `800 56px ${MONO}`, fill: C.text, align: 'center', track: 10 }); ctx.restore(); }
+    K.tag('WHY?!', 360, 960, { k: eob(seg(lt, w[3] - 0.05, w[3] + 0.25)), color: C.clay });
+  }, [[1, 'tock', 0.5], [2, 'thud', 1.0], [3, 'pop', 0.6]]);
+  for (let i = 0; i < 14; i++) cue(0.08 + i * 0.1, 'pop', { gain: 0.32 });
 
   // 1 ad is fine
   shot(1, [['Ramesh'], ['broken'], ['not']], {}, (lt, d, t, w) => {

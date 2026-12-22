@@ -13,9 +13,9 @@
  ],
  "lines": [
   {
-   "text": "Fourteen leads came in. Zero became customers. How is that even possible?",
-   "caps": "*Fourteen leads came in. | *Zero became customers. | How is that *even possible?",
-   "gap": 0.4
+   "text": "Fourteen leads in one day. Fourteen calls. Zero sales. Why?",
+   "caps": "*Fourteen leads in one day. | Fourteen *calls. | *Zero sales. | *Why?",
+   "gap": 0.35
   },
   {
    "text": "Ramesh was sure his ad was broken. It was not.",
