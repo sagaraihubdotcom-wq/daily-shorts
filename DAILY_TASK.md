@@ -126,3 +126,6 @@ Day 1 opened with a dark near-empty frame, a small card, a small caption and a s
 - Cover = big headline top, big number middle (see ready/2026-12-22/f2-cover.jpg).
 - IG CTA: comment question + "Save kar lo".
 Reference build: styles/glow-steps-daily (Day 2 shots.js).
+
+## RETENTION TARGET (user, 22 Dec 2026)
+Goal: stayed-to-watch >= 80%, swiped-away <= 10-20%. Hook goes FIRST (frame 0, line at <=0.15 s). Each day, if the previous reel's analytics are known, log stay% in _studio_log.md and tighten the hook/pacing further; never add intro, logo or warm-up before the hook.
