@@ -30,3 +30,8 @@
 - Published ready/2026-12-21 about 19:00 IST: YouTube via Make (Accepted), IG reel DhNkq0BC7Gr with comment, FB video. Next: Day 2.
 
 - 2026-12-22 19:00 IST: published ready/2026-12-22 (plan Day 2) to YouTube (Make), Instagram Reel, Facebook Page, plus first comment. No QA issues; bundle used as prepared.
+
+## Analytics 22 Dec 2026 22:13 IST (Day 2 reel, ~3 h after post)
+- YouTube: 6 views, stayed 60.0% / swiped 40.0% (Day 1: 10.2% / 89.8%).
+- Instagram: skip rate 79.4% (Day 1: 89.8%), like 3.9% higher, save 0.6% higher (Day 1: 0%), comment 0.6% lower, share 0%. Views curve slightly above typical reel.
+- Read: hook + humor helped; IG still loses ~8 of 10 in first seconds. Next: even faster first 1.5 s (motion + bold text at frame 0), test a question/shock spoken line, keep 40-48 s.
