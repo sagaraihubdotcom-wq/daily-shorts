@@ -12,3 +12,6 @@ Niche: advanced digital marketing for Indian marketers / freelancers / business 
 | 7 | Sun 27 Dec | Weekly recap: 6 fixes as a checklist | Ek hafte ka marketing checklist, 60 second mein | Kaun sa fix pehle try karoge? |
 
 Rules: facts checked via search each day (sources in script.json), illustrative numbers carry an EXAMPLE label, no income promises. Hook in first 2 s. 60-90 s. One ElevenLabs generation per reel (about 830 credits each).
+
+## UPDATE 22 Dec night (user)
+New order: D3 (23 Dec) click-to-lead leaks; **D4 (24 Dec) wrong-location leads (Delhi ad, Kerala lead form)** - bundle ready; D5 (25 Dec) speed to lead 5 min; D6 (26 Dec) retargeting 3 audiences; D7 (27 Dec) CPL vs cost per qualified lead; D8 (28 Dec) weekly recap. Every reel opens with the notification-storm extreme hook (see HOOK_BANK.md).
