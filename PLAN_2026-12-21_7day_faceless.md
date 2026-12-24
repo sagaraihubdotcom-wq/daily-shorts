@@ -15,3 +15,6 @@ Rules: facts checked via search each day (sources in script.json), illustrative 
 
 ## UPDATE 22 Dec night (user)
 New order: D3 (23 Dec) click-to-lead leaks; **D4 (24 Dec) wrong-location leads (Delhi ad, Kerala lead form)** - bundle ready; D5 (25 Dec) speed to lead 5 min; D6 (26 Dec) retargeting 3 audiences; D7 (27 Dec) CPL vs cost per qualified lead; D8 (28 Dec) weekly recap. Every reel opens with the notification-storm extreme hook (see HOOK_BANK.md).
+
+## UPDATE 25 Dec (user)
+25 Dec = owner's own talking-head reel (Delhi ad, Ghaziabad lead), bundle ready, publish as is. Harvard speed-to-lead bundle moved to 26 Dec. New order after that: 27 Dec retargeting 3 audiences; 28 Dec CPL vs cost per qualified lead; 29 Dec weekly recap. This replaces the older dates above.
