@@ -18,3 +18,6 @@ New order: D3 (23 Dec) click-to-lead leaks; **D4 (24 Dec) wrong-location leads (
 
 ## UPDATE 25 Dec (user)
 25 Dec = owner's own talking-head reel (Delhi ad, Ghaziabad lead), bundle ready, publish as is. Harvard speed-to-lead bundle moved to 26 Dec. New order after that: 27 Dec retargeting 3 audiences; 28 Dec CPL vs cost per qualified lead; 29 Dec weekly recap. This replaces the older dates above.
+
+## UPDATE 25 Dec afternoon (user): this replaces the 25 Dec update above
+Owner said NOT to post the talking-head reel (Delhi ad, Ghaziabad lead). Do not publish it on any platform. 25 Dec = Harvard speed-to-lead bundle again (original slot). 26 Dec retargeting 3 audiences; 27 Dec CPL vs cost per qualified lead; 28 Dec weekly recap.
