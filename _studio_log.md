@@ -38,3 +38,4 @@
 - 2026-12-23: published ready/2026-12-23 bundle (Plan Day 3). YouTube via Make 18:41 IST, IG Reel + FB video at ~19:00 IST, pinned comment added. No analytics available this run.
 2026-12-24 | published ready bundle f4 (plan Day 4) to YouTube (Make), IG Reel, Facebook; no issues.
 - 2026-12-25 19:00 IST: published ready/2026-12-25 (plan Day 5). QA fixes: f5-yt.mp4 ended on "Comment one," (CTA leak), re-cut at 38.2 s; f5-cover.jpg headline was clipped/overlapping, rebuilt. Posted from commit-pinned raw URLs (b9216bc). YouTube via Make (Accepted), IG reel + comment, FB video.
+- 2026-12-26 19:00 IST: no ready bundle, built plan Day 6 live (glow-steps, 49.8 s IG / 46.2 s YT), bundle saved in ready/2026-12-26. YouTube via Make (Accepted), IG reel DhadFvQBRGZ + comment, FB video. Note: Zapier returns IG container id as rounded number; real id was last digit minus 1 (check +-1).
