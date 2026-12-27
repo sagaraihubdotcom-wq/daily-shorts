@@ -134,3 +134,8 @@ Goal: stayed-to-watch >= 80%, swiped-away <= 10-20%. Hook goes FIRST (frame 0, l
 Every reel explains through a tiny story with a recurring everyday character NAME (text only, e.g. Ramesh the photographer) and 1-2 light jokes (setup, pause via line "gap" 0.4+, punchline). Vary pace: fast hook, a slow beat on the joke, fast steps. Keep Glow Steps colors unchanged. Photos: only if the user approves ElevenLabs image credits.
 
 ## HOOKS (user, 22 Dec 2026): follow HOOK_BANK.md. Hook must be a curiosity gap, not a statement. Language stays ENGLISH. Do not copy the user's spoken words literally, think of own strong hooks.
+
+## GUIDE PAGE (user, 27 Dec 2026)
+- The guide page (docs/index.html, built from guides/*.json) is what people get in their DM. It must always have the data of the latest reel, NEWEST ON TOP, older ones below (build_guides.py sorts by date; never change that order).
+- ONLY AFTER the day's reel is live on Instagram: write guides/YYYY-MM-DD-<slug>.json (steps, official links, note, sources), run `python3 tools/build_guides.py`, commit, push. Never publish a guide before its reel is posted.
+- Exception: the guide for 27 Dec 2026 is added separately after posting. Do not write it in the 27 Dec run.

@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-26",
+ "slug": "delhi-ad-wrong-city-leads",
+ "title": "Ad in Delhi, leads from Ghaziabad? Fix this Google Ads setting",
+ "what": "By default, Google Ads uses the location option \"Presence or interest\". It shows your ad to people who are in or regularly in your city, and also to people who have only shown interest in it. That is how someone from another city can fill your form.",
+ "why": "If you serve only one city, every lead from outside it costs you money and calling time.",
+ "steps": [
+  "Open Google Ads, choose your campaign and go to its Settings.",
+  "Open Locations and check that only the city or area you really serve is added. If you serve a small area, use a radius around your shop or office.",
+  "Open Location options below the locations.",
+  "Under the targeting option, choose \"Presence\" (people in or regularly in your included locations) instead of \"Presence or interest\".",
+  "Save. Repeat this for every campaign, because the setting belongs to each campaign.",
+  "Still getting leads from one city you do not serve? Add that city under excluded locations.",
+  "Add one question to your lead form: \"Which city are you in?\" It takes two seconds and saves you a wasted call.",
+  "After about a week, compare the cities of your new leads with the old ones."
+ ],
+ "links": [
+  {
+   "label": "Google Ads Help: location targeting",
+   "url": "https://support.google.com/google-ads/answer/1722038"
+  },
+  {
+   "label": "Google Ads Help: advanced location options",
+   "url": "https://support.google.com/google-ads/answer/9376662"
+  }
+ ],
+ "note": "Google says most campaigns get fewer impressions after switching to Presence. Location detection is not perfect, so an odd outside lead can still come. Keep \"Presence or interest\" if you want people planning to visit, for example a hotel or a wedding venue. Menu names can differ a little between accounts.",
+ "sources": [
+  "https://support.google.com/google-ads/answer/1722038",
+  "https://support.google.com/google-ads/answer/9376662"
+ ]
+}
