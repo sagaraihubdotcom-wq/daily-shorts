@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-27",
+ "slug": "bad-leads-3-fixes",
+ "title": "10 leads, 0 customers? Form and ad setup to get better leads",
+ "what": "If leads say \"I only filled the form to ask the rate\", your form is probably too easy. These three free changes in Meta Ads let the wrong people filter themselves out before you call.",
+ "why": "You may get fewer leads, but you spend your calling time on people who have the budget and need the work.",
+ "steps": [
+  "FIX 1, PRICE IN THE AD. Write your starting price in the image or video and in the first line of the text. Example: \"Modular kitchens from Rs 1.5 lakh. Delhi NCR only.\"",
+  "Also say who it is for: city, type of work and minimum order. Use your own real price, not the example.",
+  "FIX 2, TWO QUESTIONS IN THE FORM. In Meta Ads Manager create a Leads campaign, choose Instant forms as the conversion location, and create a new form at the ad level.",
+  "For Form type choose \"Higher intent\". It adds a review step before sending. The default, \"More volume\", is made for quick submits.",
+  "Under Questions add a Multiple choice question: \"What is your budget?\" Options: Under 1 lakh / 1 to 3 lakh / Above 3 lakh.",
+  "Add a second Multiple choice question: \"When do you need the work?\" Options: Now / Within a month / Only planning.",
+  "Optional: use Conditional logic to send people whose answer does not fit to a different ending page.",
+  "Test the form on your own phone before you publish it.",
+  "FIX 3, MESSAGE BEFORE YOU CALL. Send this on WhatsApp first: \"Hi [name], this is [your name] from [business]. You filled our form for a [kitchen]. Shall I send you 2 designs in your budget?\"",
+  "Call first the people who reply or who chose \"Now\". Send the \"Only planning\" people your designs and follow up later.",
+  "Check after 1 to 2 weeks: count how many leads became real conversations, not only the cost per lead."
+ ],
+ "links": [
+  {
+   "label": "Meta: lead ads",
+   "url": "https://www.facebook.com/business/ads/lead-ads"
+  }
+ ],
+ "note": "The story, prices and \"10 to 5 leads\" are examples, not a promise. Cost per lead can go up when a form asks more. Say in the form that you will contact people on WhatsApp. Menu names can differ between accounts.",
+ "sources": [
+  "https://www.jonloomer.com/instant-forms/",
+  "https://www.socialmediaexaminer.com/how-to-capture-more-qualified-leads-with-facebook-ads/"
+ ]
+}
