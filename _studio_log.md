@@ -42,3 +42,4 @@
 - 2026-12-26 20:15 IST: extra post on the owner's request, his Delhi-Ghaziabad talking-head reel, on YouTube (Make), IG, FB. The 25 Dec hold on this reel is lifted; do not post it again.
 
 2026-12-27 | Day 7 ready bundle (f7) published as is at ~19:00 IST: YouTube via Make, Instagram Reel + pinned comment, Facebook video. No QA changes.
+- 2026-12-28 19:00 IST: no ready bundle, built plan Day 8 live (glow-steps, 56.3 s IG / 49.8 s YT), bundle saved in ready/2026-12-28. YouTube via Make (Accepted), IG reel Dhfm0IUOcZV + comment, FB video. QA fixed: overlapping labels, empty shot openings, black frame 0. Note: IG container id was exact this time. Voice ran long (56 s vs 40-48 s target): shorten script next time.
