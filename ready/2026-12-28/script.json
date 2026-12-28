@@ -1,0 +1,42 @@
+{
+ "title": "Your Cheapest Lead Is Your Most Expensive One #shorts",
+ "handle": "@i.mrsagar",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lead": 0.08,
+ "outro": 0.8,
+ "gap": 0.2,
+ "music": "bed",
+ "sources": [
+  "Brandwatch glossary, Cost per lead: CPL = total campaign cost divided by leads; low CPL means little if leads never become customers (brandwatch.com/social-media-glossary/cost-per-lead)",
+  "All rupee numbers in the video are EXAMPLE numbers for illustration"
+ ],
+ "lines": [
+  {"text": "One hundred rupees a lead lost. Three hundred won. How?",
+   "caps": "*One hundred rupees a lead | *lost. | Three hundred *won. | *How?", "gap": 0.35},
+  {"text": "Ramesh bragged about his cheap leads. His rival just stayed quiet.",
+   "caps": "*Ramesh bragged | about his *cheap leads. | His rival just *stayed quiet.", "gap": 0.3},
+  {"text": "Same ten thousand rupee budget. Same month.",
+   "caps": "Same *ten thousand rupee budget. | Same *month.", "gap": 0.3},
+  {"text": "Ramesh got one hundred leads. Only two were real buyers.",
+   "caps": "Ramesh got *one hundred leads. | Only *two were real buyers.", "gap": 0.3},
+  {"text": "Ten thousand divided by two. Five thousand rupees per real lead.",
+   "caps": "Ten thousand *divided by two. | *Five thousand rupees | per real lead.", "gap": 0.35},
+  {"text": "His rival got only thirty three leads. But ten were real.",
+   "caps": "His rival got only *thirty three leads. | But *ten were real.", "gap": 0.3},
+  {"text": "Ten thousand divided by ten. One thousand rupees each. Five times cheaper.",
+   "caps": "Ten thousand *divided by ten. | *One thousand rupees each. | *Five times cheaper.", "gap": 0.4},
+  {"text": "So stop tracking only cost per lead. Track cost per qualified lead.",
+   "caps": "So *stop tracking only cost per lead. | Track cost per *qualified lead.", "gap": 0.3},
+  {"text": "Step one. Decide what qualified means. Budget, city, and timing.",
+   "caps": "*Step one. | Decide what *qualified means. | *Budget, | city, | and *timing.", "gap": 0.3},
+  {"text": "Step two. Ask for those on the form, or on the first call.",
+   "caps": "*Step two. | Ask for those on the *form, | or on the *first call.", "gap": 0.3},
+  {"text": "Step three. Divide spend by qualified leads, every week.",
+   "caps": "*Step three. | *Divide spend | by qualified leads, | every *week.", "gap": 0.3},
+  {"text": "Cheap leads are free samples. Everyone takes one. Few buy.",
+   "caps": "Cheap leads are *free samples. | Everyone *takes one. | Few *buy.", "gap": 0.6},
+  {"text": "Which do you track, cost per lead, or qualified? Comment which. Save this.",
+   "caps": "*Which do you track, | cost per lead, | or *qualified? | *Comment which. | Save this.", "gap": 0.8, "cta": true}
+ ]
+}
