@@ -46,3 +46,5 @@
 
 - 2026-12-29 19:00 IST: ready bundle f8 (owner talking-head) published as is: YouTube via Make (Accepted), IG reel DhiKtyKAflm + comment, FB video. No QA changes.
 - 2026-12-30 17:33 IST: long video (ready/2026-12-30-long) posted on YouTube through Make, 37 MB went through fine. Voice: Chatterbox Turbo built-in voice (free, local). It is NOT the daily reel: the 19:00 reel of 30 Dec still has to be made and posted. Do not post ready/2026-12-30-long again.
+
+- 2026-12-30 19:00 IST: no ready bundle for the day (only the long video), built the reel live: Meta learning phase, "9 edits, 0 leads" hook, Ramesh story, chef joke (glow-steps, 45.2 s IG / 38.7 s YT). Bundle in ready/2026-12-30. YouTube via Make (Accepted), IG reel DhkwOwIJ7z2 + comment, FB video. QA fixed: empty shot openings, number overlapping label, oversized locks. Cover made with Pillow (glow-steps has no cover mode). Why it should work: loss hook with two huge numbers on frame 0, relatable everyday mistake, a joke beat.

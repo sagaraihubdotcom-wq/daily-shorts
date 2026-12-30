@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-30",
+ "slug": "meta-learning-phase",
+ "title": "Why editing your Meta ad every day kills your leads",
+ "what": "Meta ad sets go through a learning phase. Big edits can send the ad set back to the start of it, so the ad never settles.",
+ "why": "An ad set usually needs about 50 optimization events (results) within 7 days to exit learning. If you keep changing budget, audience, creative or bid, it keeps restarting.",
+ "steps": [
+  "Set your budget, audience and creative, then leave them alone while the ad set learns.",
+  "Use fewer ad sets, so each one collects results faster.",
+  "Change one thing at a time. Small budget tweaks are usually fine, big ones can restart learning."
+ ],
+ "links": [
+  {"label": "Meta Business Help Centre", "url": "https://www.facebook.com/business/help"}
+ ],
+ "note": "The 50 events in 7 days figure is an estimate and varies by ad set. Ramesh and his nine edits are an EXAMPLE story, no results are promised.",
+ "sources": ["Tinuiti, What is the Facebook learning phase: https://tinuiti.com/blog/paid-social/what-is-the-facebook-learning-phase/"]
+}
