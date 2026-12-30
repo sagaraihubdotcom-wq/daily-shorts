@@ -1,0 +1,82 @@
+{
+ "title": "Why Editing Your Meta Ad Every Day Kills Your Leads #shorts",
+ "handle": "@i.mrsagar",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lead": 0.08,
+ "outro": 0.8,
+ "gap": 0.2,
+ "music": "bed",
+ "sources": [
+  "Tinuiti, What is the Facebook learning phase: about 50 optimization events within 7 days to exit learning; edits to budget, bid, targeting, creative, placement can restart learning (tinuiti.com/blog/paid-social/what-is-the-facebook-learning-phase)"
+ ],
+ "lines": [
+  {
+   "text": "Nine edits in one week. Zero leads. Why?",
+   "caps": "*Nine edits | in one week. | *Zero leads. | *Why?",
+   "gap": 0.35
+  },
+  {
+   "text": "Ramesh changed his Meta ad every single morning.",
+   "caps": "*Ramesh changed | his Meta ad | every single *morning.",
+   "gap": 0.3
+  },
+  {
+   "text": "Monday, budget. Tuesday, audience. Wednesday, new photo.",
+   "caps": "Monday, *budget. | Tuesday, *audience. | Wednesday, *new photo.",
+   "gap": 0.3
+  },
+  {
+   "text": "Each big edit sends the ad back to learning.",
+   "caps": "Each *big edit | sends the ad | back to *learning.",
+   "gap": 0.5
+  },
+  {
+   "text": "It is like changing your order every time the chef lifts the lid. Dinner never comes.",
+   "caps": "It is like *changing your order | every time the *chef lifts the lid. | Dinner *never comes.",
+   "gap": 0.5
+  },
+  {
+   "text": "The rule. An ad set needs about fifty results in seven days to finish learning.",
+   "caps": "The *rule. | An ad set needs about *fifty results | in *seven days | to finish learning.",
+   "gap": 0.3
+  },
+  {
+   "text": "Fix one. Set budget, audience and creative, then leave them alone.",
+   "caps": "*Fix one. | Set budget, audience and creative, | then *leave them alone.",
+   "gap": 0.3
+  },
+  {
+   "text": "Fix two. Fewer ad sets, so each one gets results faster.",
+   "caps": "*Fix two. | *Fewer ad sets, | so each one gets *results faster.",
+   "gap": 0.3
+  },
+  {
+   "text": "Fix three. One change at a time. Small budget tweaks are fine.",
+   "caps": "*Fix three. | *One change | at a time. | Small budget tweaks are *fine.",
+   "gap": 0.3
+  },
+  {
+   "text": "Ramesh waited. Meta finally learned.",
+   "caps": "*Ramesh waited. | Meta finally *learned.",
+   "gap": 0.5
+  },
+  {
+   "text": "How many times do you edit your ads a week? Comment a number. Save kar lo.",
+   "caps": "How many times | do you *edit your ads | a week? | *Comment a number. | *Save kar lo.",
+   "gap": 0.8
+  }
+ ],
+ "cover": {
+  "theme": "blue",
+  "kicker": "META ADS \u00b7 LEADS",
+  "lines": [
+   "Stop *editing",
+   "your Meta ad",
+   "every *day"
+  ],
+  "icon": "lock",
+  "chip": "Learning phase",
+  "sub": "Ramesh, 9 edits, 0 leads"
+ }
+}
