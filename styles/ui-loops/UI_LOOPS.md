@@ -1,6 +1,6 @@
 # UI LOOPS: the daily look from 31 Dec 2026 (owner: "esi type ki ui ux videos dalna, ek amazing ui")
 One invented interface, one physical event, one joke, a seamless loop. 8 to 11 seconds, 1080x1920, 60 fps, no voice, no captions, only interface sounds.
-Three finished projects to copy from: `shred/` (paper shredder), `budget/` (coin tank with real physics), `logo/` (balloon logo and a client chat).
+Eight finished projects to copy from: `shred/` (paper shredder), `budget/` (coin tank), `logo/` (balloon logo and a client chat), and on the shared kit `_lib/`: `inbox/` (matter.js envelopes that fly into a button), `monday/` (bent paper pages), `call/` (jelly block that squeezes a calendar), `password/` (padlocks on chains, snapping cables), `deadline/` (rubber band and a tower of blocks).
 
 ## What reach depends on (checked 31 Dec 2026)
 - Instagram: watch time, sends per reach and likes per reach. Sends count a little more for people who do not follow us (Mosseri, reported by Buffer and others). So each video needs a person you would send it to: a client, a designer friend, a boss.
@@ -18,21 +18,20 @@ Three finished projects to copy from: `shred/` (paper shredder), `budget/` (coin
 8. The video has no CTA. IG caption: hook line, "send this to the friend/client who ...", one easy question, "Save kar lo", 5 hashtags. YouTube text: English, no CTA, no angle brackets.
 
 ## Make one
-`cp -r styles/ui-loops/budget /home/claude/uiux-<slug>`; rewrite src/main.js (keep `window.OP`, helpers, button, swap, cursor), sound.py (needs numpy, scipy, soundfile), then:
-`node tools/capture.mjs check` (CHECK OK), `bash sheet.sh q.jpg "0,0.5,1,..."` (look at 20 moments and 2 full frames), `python3 sound.py`,
-`FPS=60 node tools/capture.mjs video renders/a.mp4 0 <half>` and the second half, concat, add data/mix.wav (AAC 192k), CRF 16.
+`bash styles/ui-loops/_lib/new.sh <slug>` makes a new folder next to the examples with the kit (`src/ui.js`: text, device, button, label, cursor, state changes, boot; `src/matter.min.js`; `snd.py`: sounds and the mix; `make.sh`). Read `inbox/` or `deadline/` first, then write `src/main.js`, `src/sim.mjs` when there is physics (record it once, then draw from the record), and `sound.py`.
+Physics: `node src/ev.cjs` writes data/ev.json with every hit; sound.py plays those times. Then `node tools/capture.mjs check` (CHECK OK), `bash sheet.sh q.jpg "0,0.5,1,..."` and look at about 20 moments, fix, and `./make.sh Name <duration> <cover time>` (sound, 60 fps in two halves, MP4, cover; needs numpy, scipy, soundfile). `./make.sh Name d t audio` only renews the sound.
 QA: readable at phone size, text never covered for more than a second, nothing left over after the release, last frame runs into the first, the joke makes sense without sound. A weak video is not posted: make a simpler idea well instead.
 Bundle as always: f<N>-ig.mp4 and f<N>-yt.mp4 (the same file), f<N>-cover.jpg = the most dramatic full frame, meta.json.
 
 ## Ideas (first unused one is next)
-- 1 Jan: Ad budget / Slider (ready). 2 Jan: Logo size / Client feedback (ready).
-- 3 Jan: Quick call / Slider. "2 minute call?" The time slider is made of dough: the caller stretches it, it sags over the whole calendar and swallows lunch. Teal.
-- 4 Jan: Unread mail / Counter. Letters pile up behind a glass door marked 1; opening one lets 999 fall out. "Mark all as read" sweeps them away with a broom. Pink.
-- 5 Jan: Monday / Toggle. Switch Monday off: the day falls off the calendar, Tuesday slides over, looks around and turns into Monday. Amber.
-- 6 Jan: Password / Strength. Each rule adds a real padlock to the field until the chain snaps. "Your password was: 1234." Green.
-- 7 Jan: Discount / Dial. Turn the price dial down and customers (dots) roll in like marbles; at 90% the shop card tips over. Red-orange.
-- 8 Jan: Deadline / Drag. Push the deadline card to tomorrow, it is on elastic and shoots back. Cobalt.
-- 9 Jan: Battery / 1%. Every open tab is a creature drinking from the battery through a straw. Green.
+- 1 to 7 Jan are ready bundles: Ad budget, Logo size, Inbox, Skip Monday, Quick call, Password, Deadline.
+- 8 Jan: Discount / Dial. Turn the price dial down and customers roll in like marbles; at 90% the shop tips over. "Sold out. Also, broke." Amber.
+- 9 Jan: Battery / 1%. Every open tab is a little creature drinking from the battery through a straw; close one and it burps. Green.
+- 10 Jan: Followers / Buy. Press Buy: 10,000 cardboard people drop in. Press Ask them to like: they fall over one after the other like dominoes. Violet.
+- 11 Jan: Snooze / Alarm. Each press inflates the pillow on top of the alarm clock until it slides out of the bed. Cobalt.
+- 12 Jan: Cookies / Accept. Reject all is a tiny button that runs away; Accept all buries the page in real biscuits. Brown and cream.
+- 13 Jan: Free trial / Cancel. The Cancel button is glued on; pulling it stretches the whole page like chewing gum. Pink.
+- 14 Jan: To-do / Add. Each new task is a heavier dumbbell on a shelf that bends; ticking one off adds two. Teal.
 
 ## Sources
 https://buffer.com/resources/instagram-algorithms/ , https://outlierkit.com/resources/youtube-shorts-algorithm/ , https://fliki.ai/blog/youtube-shorts-algorithm , https://vidiq.com/blog/post/youtube-shorts-algorithm/

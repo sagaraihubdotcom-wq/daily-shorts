@@ -1,0 +1,17 @@
+export const G={DUR:9.0,CK:[.55,1.35,2.05,2.65,3.13,3.53,3.88,4.2],ADD:[1,1,1,2,2,2,3,3],S1:4.86,S2:5.5,END:6.6,AX:[290,790],AY:350,FW:660,FH:108,L0:128,BY:1210};
+const h=(i,k=1)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+export function simulate(M){const{Engine,Bodies,Body,Composite,Constraint,Events}=M;M.Common._seed=5;M.Common._nextId=0;const e=Engine.create({positionIterations:10,velocityIterations:8,constraintIterations:8});e.gravity.y=2.2;const W=e.world,FPS=60,SUB=4,NF=Math.ceil(G.END*FPS)+2;
+ const cat={field:2,lock:4,btn:8};const F=Bodies.rectangle(540,G.AY+G.L0+G.FH/2,G.FW,G.FH,{density:.004,frictionAir:.004,collisionFilter:{category:cat.field,mask:0}});const ax=G.FW/2-80;const cab=[0,1].map(s=>Constraint.create({pointA:{x:G.AX[s],y:G.AY},bodyB:F,pointB:{x:s?ax:-ax,y:-G.FH/2},length:G.L0,stiffness:.55,damping:.06}));Composite.add(W,[F,...cab]);
+ const btn=Bodies.rectangle(540,G.BY+50,400,100,{isStatic:true,chamfer:{radius:28},restitution:.5,friction:.1,collisionFilter:{category:cat.btn,mask:cat.lock}});Composite.add(W,btn);
+ const SL=[[-95,48],[142,160],[-237,165],[0,46],[190,48],[-47,158],[-190,47],[285,48],[47,166],[-285,46],[237,158],[95,48],[-142,160],[-95,262],[95,266]],LK=[],ev=[];let n=0;G.CK.forEach((t,i)=>{for(let k=0;k<G.ADD[i];k++){LK.push({ts:t+.10+k*.07,sx:SL[n][0],len:SL[n][1],k:n%3,i:n,b:null,rec:new Float32Array(NF*3).fill(NaN)});n++}});
+ let T=0;Events.on(e,'collisionStart',q=>{for(const p of q.pairs){const v=Math.hypot(p.bodyA.velocity.x-p.bodyB.velocity.x,p.bodyA.velocity.y-p.bodyB.velocity.y);if(v>1.6&&T>0)ev.push([+T.toFixed(3),+v.toFixed(1),Math.round(p.bodyA.position.x),(p.bodyA===btn||p.bodyB===btn)?1:0])}});
+ const step=()=>Engine.update(e,1000/FPS/SUB);for(let i=0;i<900;i++)step();const f=new Float32Array(NF*3),L=new Float32Array(NF*2);let cur=[G.L0,G.L0],vel=[0,0];
+ for(let k=0;k<NF;k++){f.set([F.position.x,F.position.y,F.angle],k*3);L.set(cur,k*2);for(const q of LK)if(q.b)q.rec.set([q.b.position.x,q.b.position.y,q.b.angle],k*3);
+  for(let s=0;s<SUB;s++){T=k/FPS+s/FPS/SUB;const dt=1/FPS/SUB;for(const q of LK)if(!q.b&&T>=q.ts){const c=Math.cos(F.angle),sn=Math.sin(F.angle),px=F.position.x+q.sx*c-G.FH/2*sn,py=F.position.y+q.sx*sn+G.FH/2*c;q.b=Bodies.rectangle(px+(h(q.i,2)-.5)*14,py+62+q.len*.55,84,92,{chamfer:{radius:18},density:.0022,restitution:.12,friction:.1,frictionAir:.010,collisionFilter:{category:cat.lock,mask:cat.lock|cat.btn}});q.c=Constraint.create({bodyA:F,pointA:{x:q.sx,y:G.FH/2},bodyB:q.b,pointB:{x:0,y:-64},length:q.len,stiffness:.5,damping:.10});Body.setVelocity(q.b,{x:(h(q.i,3)-.5)*4,y:5});Body.setAngularVelocity(q.b,(h(q.i,4)-.5)*.12);Composite.add(W,[q.b,q.c])}
+   const load=[0,0];for(const q of LK)if(q.b){const u=(q.sx/ax+1)/2;load[0]+=1-u;load[1]+=u}
+   for(const s2 of[0,1]){const want=G.L0+load[s2]*(s2?8.5:13.5);vel[s2]+=((want-cur[s2])*260-vel[s2]*11)*dt;cur[s2]+=vel[s2]*dt;cab[s2].length=cur[s2]}
+   if(T>=G.S1&&!cab[0].cut){cab[0].cut=1;Composite.remove(W,cab[0])}
+   if(T>=G.S1&&T<G.S2)F.torque-=F.inertia*9e-6*Math.cos(F.angle);
+   if(T>=G.S2&&!cab[1].cut){cab[1].cut=1;Composite.remove(W,cab[1]);for(const q of LK){Composite.remove(W,q.c);q.b.restitution=.45;q.b.frictionAir=.003;Body.setAngularVelocity(q.b,q.b.angularVelocity+(h(q.i,6)-.5)*.3)}Body.setAngularVelocity(F,F.angularVelocity+.02)}
+   if(T>=6.05&&!btn.off){btn.off=1;Composite.remove(W,btn)}step()}}
+ return{f,L,LK,ev,ax}}
