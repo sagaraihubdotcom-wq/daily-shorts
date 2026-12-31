@@ -1,0 +1,3 @@
+import{simulate,G}from'./sim.mjs';import fs from'fs';const T0=Date.now(),s=simulate();fs.writeFileSync('data/ev.json',JSON.stringify(s.ev));
+const st=t=>{const k=Math.round(t*60);return s.L.map(L=>{const y=L.map(q=>q.rec[k*3+1]).filter(v=>v===v);return`n=${y.length} top=${Math.round(Math.min(...y))} in=${y.filter(v=>v<G.FY).length} vis=${y.filter(v=>v<1960).length}`}).join(' | ')};
+for(const t of[1.5,2.5,3.5,4.5,5.2,5.55,5.8,6.1,6.5,6.8,7.1,7.3,8,9.8])console.log(t,st(t));console.log(s.ev.length,'events',Date.now()-T0,'ms');let j=0;for(const q of s.L[0])for(let k=318;k<335;k++)j=Math.max(j,Math.hypot(q.rec[k*3]-q.rec[k*3-3],q.rec[k*3+1]-q.rec[k*3-2]));console.log('max move/frame while resting',j.toFixed(2),s.L.flat().some(q=>q.rec.some(v=>v===Infinity)))

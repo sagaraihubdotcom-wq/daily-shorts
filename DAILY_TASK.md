@@ -139,3 +139,8 @@ Every reel explains through a tiny story with a recurring everyday character NAM
 - The guide page (docs/index.html, built from guides/*.json) is what people get in their DM. It must always have the data of the latest reel, NEWEST ON TOP, older ones below (build_guides.py sorts by date; never change that order).
 - ONLY AFTER the day's reel is live on Instagram: write guides/YYYY-MM-DD-<slug>.json (steps, official links, note, sources), run `python3 tools/build_guides.py`, commit, push. Never publish a guide before its reel is posted.
 - Exception: the guide for 27 Dec 2026 is added separately after posting. Do not write it in the 27 Dec run.
+
+# STYLE OVERRIDE (31 Dec 2026, from the user: "esi type ki ui ux videos dalna ... ek amazing ui wale") , WINS over every older line about look, voice, length, hook and captions
+- The daily reel is now a **UI LOOP**: read styles/ui-loops/UI_LOOPS.md and follow it. No voice, no captions, no Glow Steps, no story characters. 8 to 11 s, seamless loop, 60 fps.
+- Unchanged: one reel a day at 19:00 IST, ready bundle first and published exactly as is, YouTube via Make, Instagram and Facebook via Zapier, no CTA on YouTube, logging, no guide page entry for UI loops (there is nothing to send in a DM).
+- No ready bundle for the day: take the first unused idea from UI_LOOPS.md, build it from the closest example and check it as the file says.
